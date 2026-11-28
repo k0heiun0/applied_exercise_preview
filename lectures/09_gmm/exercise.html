@@ -3398,7 +3398,11 @@ window.Quarto = {
 <span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>plt.rcParams[<span class="st">&#39;axes.unicode_minus&#39;</span>] <span class="op">=</span> <span class="va">False</span>  <span class="co"># マイナス記号の化けを防ぐ</span></span>
 <span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&#39;セットアップ完了&#39;</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>セットアップ完了</code></pre>
+<pre><code>Traceback (most recent call last):
+  File &quot;/usr/local/bin/pip&quot;, line 5, in &lt;module&gt;
+    from pip._internal.cli.main import main
+ModuleNotFoundError: No module named &#39;pip&#39;
+セットアップ完了</code></pre>
 </div>
 </div>
 <hr>
@@ -4311,8 +4315,8 @@ dtype: int64</code></pre>
 <p>えっ、楕円の型（<code>full</code>）は3ですが、丸の型（<code>spherical</code>）と、軸に沿った楕円（<code>diag</code>）は7を選びました。</p>
 <p>丸の型では、種ごとの斜めの楕円を、1つの丸では覆えません。そこで、小さな丸をいくつも並べて、継ぎはぎします。BICが選ぶのは、その形のもとで、データにいちばん近い重ね方です。</p>
 <blockquote class="blockquote">
-<p>今日の重要概念（統計）：成分は群とは限らない</p>
-<p>BICが選ぶのは、置いた形の正規分布を何個重ねるかで、群の数ではない。形の仮定を替えると、選ばれる数も変わる。</p>
+<p>今日の重要概念（統計）：混合モデル</p>
+<p>混合モデル（mixture model）は、データの分布を、いくつかの正規分布の重ね合わせで表す。何個重ねるのがよいかは、置いた形しだいで変わる。</p>
 </blockquote>
 </section>
 </section>
@@ -5291,8 +5295,8 @@ P(j \mid x_i) = \frac{\pi_j \, N(x_i \mid \mu_j, \Sigma_j)}{\sum_{l=1}^{k} \pi_l
 <section id="今日の要点" class="level2">
 <h2 class="anchored" data-anchor-id="今日の要点">今日の要点</h2>
 <ul>
-<li>今日、持ち帰る1文：混合正規分布は、群ごとに楕円を許し、所属を確率で言う。BICが選ぶのは置いた形の成分の数で、群の数ではない。名前は、使わなかった列で確かめて付ける</li>
-<li>重要概念（統計）：成分は群とは限らない。BICが選ぶのは、置いた形の正規分布を何個重ねるかで、群の数ではない。形の仮定を替えると、選ばれる数も変わる</li>
+<li>今日、持ち帰る1文：混合正規分布は、群ごとに楕円を許し、所属を確率で言う。BICが選ぶ数は、置いた形しだいで変わる。名前は、使わなかった列で確かめて付ける</li>
+<li>重要概念（統計）：混合モデル（mixture model）は、データの分布を、いくつかの正規分布の重ね合わせで表す。何個重ねるのがよいかは、置いた形しだいで変わる</li>
 <li>重要概念（Python）：入れ子のfor。forの中にforを入れると、外側の1回ごとに、内側が全部回る。2つの選び方の、すべての組を試せる</li>
 <li>k-meansは丸い群、混合正規分布は楕円の群を探す</li>
 <li>群の名前は候補。使わなかった列と突き合わせて確かめる</li>
@@ -5311,7 +5315,7 @@ P(j \mid x_i) = \frac{\pi_j \, N(x_i \mid \mu_j, \Sigma_j)}{\sum_{l=1}^{k} \pi_l
 <section id="今日の重要概念2つ" class="level3">
 <h3 class="anchored" data-anchor-id="今日の重要概念2つ">今日の重要概念（2つ）</h3>
 <ul>
-<li>統計：成分は群とは限らない。BICが選ぶのは、置いた形の正規分布を何個重ねるかで、群の数ではない。形の仮定を替えると、選ばれる数も変わる（2節）</li>
+<li>統計：混合モデル（mixture model）は、データの分布を、いくつかの正規分布の重ね合わせで表す。何個重ねるのがよいかは、置いた形しだいで変わる（2節）</li>
 <li>Python：入れ子のfor。forの中にforを入れると、外側の1回ごとに、内側が全部回る。2つの選び方の、すべての組を試せる（2節）</li>
 </ul>
 </section>
@@ -5322,7 +5326,7 @@ P(j \mid x_i) = \frac{\pi_j \, N(x_i \mid \mu_j, \Sigma_j)}{\sum_{l=1}^{k} \pi_l
 <summary>
 詰まったら
 </summary>
-<p>成分は群とは限らない、なら、たとえば「丸いマットで床を覆う」を描けます。 細長い廊下と丸い部屋の床に、丸いマットだけを敷いていきます。丸い部屋は1枚で足ります。細長い廊下は、何枚も並べないと覆えません。マットの枚数は、部屋の数ではありません。マットの形しだいで、枚数が変わります。2節の、型ごとに3つに分けた図が手本になります。</p>
+<p>混合モデルなら、たとえば「マットを重ねて床を覆う」を描けます。 床（データの広がり）を、マット（正規分布）を重ねて覆います。丸いマットだけだと、細長い廊下は何枚も並べないと覆えません。楕円のマットなら1枚で足ります。何枚要るかは、マットの形しだいです。2節の、型ごとに3つに分けた図が手本になります。</p>
 </details>
 <details>
 <summary>
