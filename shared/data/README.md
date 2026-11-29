@@ -15,7 +15,7 @@
 | `bike_hour.csv` | 同、時間別 | 17,379行 × 17列 | UCI（文献引用を要求） |
 | `gapminder.csv` | 国・年ごとの平均寿命、人口、一人当たりGDP | 1,704行 × 8列 | CC-BY（Gapminder Foundation） |
 | `heart.csv` | 心臓病診断の臨床指標と診断結果 | 303行 × 14列 | UCI（文献引用を要求） |
-| `olivetti_faces.csv.gz` | 40人 × 10枚の顔画像（64×64画素の明るさ、gzip 圧縮） | 400行 × 4,097列 | AT&T Laboratories Cambridge（クレジット表記、scikit-learn が配布） |
+| `kmnist_3000.csv.gz` | くずし字10字（お・き・す・つ・な・は・ま・や・れ・を）の画像3,000枚（28×28画素の濃さ0〜255、gzip 圧縮）。Kuzushiji-MNIST の訓練用から各字300枚 | 3,000行 × 785列 | CC BY-SA 4.0（CODH、クレジット表記。同じライセンスで配布） |
 | `nsw.csv` | 職業訓練の実験（くじ引きで訓練の有無を決めた445人の収入） | 445行 × 10列 | 文献引用（LaLonde 1986、Dehejia & Wahba 1999） |
 | `tecator.csv` | ひき肉240個の近赤外の吸収スペクトル（850〜1048nm、100本）と、化学分析で測った水分・脂肪・たんぱく質の割合 | 240行 × 103列 | パブリックドメイン（Tecator の許可文を添えて再配布可） |
 | `sms_spam.csv` | 携帯電話の SMS の本文と、迷惑（spam）か普通（ham）かのラベル（英語） | 5,574行 × 2列 | CC BY 4.0（UCI、文献引用） |
@@ -132,11 +132,13 @@
   <https://allisonhorst.github.io/palmerpenguins/>（CC0）。元のデータは Gorman, Williams & Fraser (2014), PLoS ONE 9(3), e90081 と Palmer Station LTER。
   GitHub の公開リポジトリの `inst/extdata/penguins.csv` をそのまま置いた（`tools/make_data/penguins.py`）。
 
-- **Olivetti の顔画像**（`olivetti_faces.csv.gz`）
-  AT&T Laboratories Cambridge が1992〜1994年に撮影した The Database of Faces
-  <https://cam-orl.co.uk/facedatabase.html>。scikit-learn の `fetch_olivetti_faces`
-  から、1枚を1行（4,096画素の明るさ0〜1）にし、人の番号の列 `person` を付けた
-  （`tools/make_data/olivetti_faces.py`）。
+- **Kuzushiji-MNIST（くずし字）**（`kmnist_3000.csv.gz`）
+  「KMNISTデータセット」（CODH作成）『日本古典籍くずし字データセット』（国文研ほか所蔵）を翻案,
+  doi:10.20676/00000341 <http://codh.rois.ac.jp/kmnist/>（CC BY-SA 4.0）。
+  Clanuwat, T., Bober-Irizar, M., Kitamoto, A., Lamb, A., Yamamoto, K. and Ha, D. (2018).
+  *Deep Learning for Classical Japanese Literature*. arXiv:1812.01718。
+  訓練用60,000枚から各字300枚を乱数のシード0で抜き出し、1枚を1行（784画素の濃さ0〜255）にして、
+  ひらがなの列「字」を付けた（`tools/make_data/kmnist.py`）。このファイルも CC BY-SA 4.0 で配る。
 
 - **MovieLens**（第14回。ここには置かない）
   F. M. Harper and J. A. Konstan (2015). *The MovieLens Datasets: History and

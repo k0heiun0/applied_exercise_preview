@@ -1,0 +1,16 @@
+Kuzushiji-MNIST (KMNIST)
+出典: ROIS-DS 人文学オープンデータ共同利用センター（CODH）「KMNISTデータセット」
+      （『日本古典籍くずし字データセット』（国文学研究資料館ほか所蔵、CODH 加工）より作成）
+URL: http://codh.rois.ac.jp/kmnist/
+ダウンロード: http://codh.rois.ac.jp/kmnist/dataset/kmnist/ の kmnist-train-imgs.npz・kmnist-train-labels.npz・kmnist_classmap.csv
+ライセンス: CC BY-SA 4.0（https://creativecommons.org/licenses/by-sa/4.0/）。出典を表示し、加工したものも同じライセンスで配ること。
+クレジット表記の例: 「KMNISTデータセット」（CODH作成）『日本古典籍くずし字データセット』（国文研ほか所蔵）を翻案, doi:10.20676/00000341
+参考文献: Tarin Clanuwat, Mikel Bober-Irizar, Asanobu Kitamoto, Alex Lamb, Kazuaki Yamamoto, David Ha (2018).
+  Deep Learning for Classical Japanese Literature. arXiv:1812.01718.
+
+加工内容（tools/make_data/kmnist.py で再現できる）:
+- 訓練用（10字 × 6,000枚 ＝ 60,000枚、28×28画素）から、字ごとに300枚、計3,000枚を
+  np.random.default_rng(0) で重複なく抜き出した（字の番号0〜9の順に、各字の中は抜き出した順）
+- 1枚を1行にし、28×28 の画素を左上から行ごとに並べた784列（p0〜p783）にした。値は濃さ（0〜255、大きいほど墨が濃い）
+- 先頭の列「字」に、kmnist_classmap.csv のひらがな（お・き・す・つ・な・は・ま・や・れ・を）を付けた
+- このファイル（kmnist_3000.csv.gz）も CC BY-SA 4.0 で配る

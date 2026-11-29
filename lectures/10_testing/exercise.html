@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>第10回 並べ替え検定とブートストラップで、差を確かめる</title>
+<title>第10回 並べ替え検定とブートストラップで差を確かめる</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -3228,7 +3228,7 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">第10回 並べ替え検定とブートストラップで、差を確かめる</h1>
+<h1 class="title">第10回 並べ替え検定とブートストラップで差を確かめる</h1>
 </div>
 
 
@@ -3403,7 +3403,11 @@ window.Quarto = {
 <span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>plt.rcParams[<span class="st">&#39;axes.unicode_minus&#39;</span>] <span class="op">=</span> <span class="va">False</span>  <span class="co"># マイナス記号の化けを防ぐ</span></span>
 <span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&#39;セットアップ完了&#39;</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>セットアップ完了</code></pre>
+<pre><code>Traceback (most recent call last):
+  File &quot;/usr/local/bin/pip&quot;, line 5, in &lt;module&gt;
+    from pip._internal.cli.main import main
+ModuleNotFoundError: No module named &#39;pip&#39;
+セットアップ完了</code></pre>
 </div>
 </div>
 <hr>
@@ -4270,8 +4274,8 @@ Name: proportion, dtype: float64</code></pre>
 <p>①が1位に残るのは74%です。4回に1回は、②か③が1位になります。「1位の案」にも、揺れがあります。</p>
 <p>「何%の確率で1位のままか」を出す、簡単な式はありません。ブートストラップなら、測るもの（いちばん大きい番号）を替えるだけです。取り直して、測って、くり返す。手順は同じです。</p>
 <blockquote class="blockquote">
-<p>今日の重要概念（Python）：乱数で取り直して、くり返す</p>
-<p>1回分の「取り直して測る」を<code>for</code>で何千回もくり返し、結果をリストにためると、偶然のばらつきの分布ができる。混ぜれば並べ替え検定、戻しながら取れればブートストラップ。</p>
+<p>今日の重要概念（Python）：モンテカルロ法</p>
+<p>モンテカルロ法（Monte Carlo method）は、乱数で1回分を作って測ることを<code>for</code>で何千回もくり返し、結果をリストにためて、偶然のばらつきの分布を見る方法。混ぜれば並べ替え検定、戻しながら取ればブートストラップ。</p>
 </blockquote>
 </section>
 </section>
@@ -4654,7 +4658,7 @@ Name: proportion, dtype: float64</code></pre>
 <ul>
 <li>今日、持ち帰る1文：差が偶然でも出るかは、差が無い世界を作って比べる（並べ替え検定・p値）。差がどれくらいかは、手元のデータから取り直して幅で言う（ブートストラップ・区間）</li>
 <li>重要概念（統計）：p値。差が無いとしたときに、実際の差と同じかそれ以上の差が、偶然に出る割合。差の大きさではないので、区間と組で読む</li>
-<li>重要概念（Python）：乱数で取り直して、くり返す。1回分の「取り直して測る」を<code>for</code>でくり返し、リストにためると、偶然のばらつきの分布ができる</li>
+<li>重要概念（Python）：モンテカルロ法（Monte Carlo method）。乱数で1回分を作って測ることを<code>for</code>でくり返し、リストにためて、偶然のばらつきの分布を見る</li>
 <li>式の検定（カイ二乗・t検定）は、並べ替えの近道。数が多ければ同じ答え</li>
 <li>差が無くても5%は有意になる。比べる組が多いと、さらに増える</li>
 </ul>
@@ -4662,7 +4666,7 @@ Name: proportion, dtype: float64</code></pre>
 </section>
 <section id="次回へ" class="level2">
 <h2 class="anchored" data-anchor-id="次回へ">次回へ</h2>
-<p>今日は、2つの組の差を、偶然と見分けました。では、顔の画像1枚は4,096個の数ですが、誰の顔かを見分けるのに、本当にそれだけの数が要るのでしょうか。</p>
+<p>今日は、2つの組の差を、偶然と見分けました。では、くずし字1枚は784個の数ですが、どの字かを読み分けるのに、本当にそれだけの数が要るのでしょうか。</p>
 <hr>
 </section>
 <section id="課題提出" class="level2">
@@ -4673,7 +4677,7 @@ Name: proportion, dtype: float64</code></pre>
 <h3 class="anchored" data-anchor-id="今日の重要概念2つ">今日の重要概念（2つ）</h3>
 <ul>
 <li>統計：p値。差が無いとしたときに、実際の差と同じかそれ以上の差が、偶然に出る割合。差の大きさではないので、区間と組で読む（2・4節）</li>
-<li>Python：乱数で取り直して、くり返す。1回分の「取り直して測る」を<code>for</code>でくり返し、リストにためると、偶然のばらつきの分布ができる（2・4節）</li>
+<li>Python：モンテカルロ法（Monte Carlo method）。乱数で1回分を作って測ることを<code>for</code>でくり返し、リストにためて、偶然のばらつきの分布を見る（2・4節）</li>
 </ul>
 </section>
 <section id="今日の2枚絵にする" class="level3">
@@ -4689,7 +4693,7 @@ Name: proportion, dtype: float64</code></pre>
 <summary>
 詰まったら
 </summary>
-<p>乱数で取り直して、くり返すなら、たとえば「料理の味見」を描けます。 大きな鍋から小さじですくって味を書き留め、また鍋に戻します。これを何度もくり返すと、すくうたびの味のぶれが分かります。書き留めた味の一覧がリストで、一覧の広がりがばらつきです。4節の「1回ごとに、後ろに1つ足す」の図が手本になります。</p>
+<p>モンテカルロ法なら、たとえば「料理の味見」を描けます。 大きな鍋から小さじですくって味を書き留め、また鍋に戻します。これを何度もくり返すと、すくうたびの味のぶれが分かります。書き留めた味の一覧がリストで、一覧の広がりがばらつきです。4節の「1回ごとに、後ろに1つ足す」の図が手本になります。</p>
 </details>
 <hr>
 </section>
