@@ -4240,29 +4240,26 @@ dtype: int64</code></pre>
 </section>
 <section id="課題提出" class="level2">
 <h2 class="anchored" data-anchor-id="課題提出">課題（提出）</h2>
-<p>提出するもの：絵2枚（画像ファイル）。今日の重要概念の、統計とPythonを1枚ずつです。提出フォームから出してください。期限はありません。</p>
+<p>提出するもの：画像2枚。提出フォームから出してください。期限はありません。</p>
 <p>コードは書きません。上手な絵である必要はありません。紙に手で描いて写真を撮っても、描画アプリで描いてもかまいません。</p>
-<section id="今日の重要概念2つ" class="level3">
-<h3 class="anchored" data-anchor-id="今日の重要概念2つ">今日の重要概念（2つ）</h3>
-<ul>
-<li>統計：主成分分析は、平均からのずれを、誤差が最小の向きで近似する。誤差が最小の向きは、散らばりが最大の向きでもある（2節）</li>
-<li>Python：reshape。配列の形を替える。並びの順はそのままで、前から順に新しい形に詰める（1節）</li>
-</ul>
-</section>
 <section id="今日の2枚絵にする" class="level3">
 <h3 class="anchored" data-anchor-id="今日の2枚絵にする">今日の2枚（絵にする）</h3>
-<p>2つの重要概念を、1枚ずつ絵にしてください。その考えが1枚で伝わる絵です。数式やコードは描かなくてかまいません。半年後の自分が見て、何の話だったか思い出せる絵を目指します。</p>
+<ol type="1">
+<li>「データ行列の相関が高いとき、低いときの主成分分析」はどのようなものか、表す画像を1枚提出してください。</li>
+<li>「配列の形（shape）」とはどのようなものかを表す、または理解するのに役立つ画像を1枚提出してください。</li>
+</ol>
+<p>1枚で考えが伝わる絵にします。数式やコードは描かなくてかまいません。</p>
 <details>
 <summary>
 詰まったら
 </summary>
-<p>主成分分析なら、たとえば「細長いパンを写真に撮る」を描けます。 細長いパンを、真上・真横・正面から写真に撮ります。形がいちばんよく分かるのは、影がいちばん長くなる向き（散らばりが最大）です。その向きで撮れば、写真1枚で失うもの（誤差）がいちばん少なくなります。2節の、誤差と得点の二乗和の曲線が手本になります。</p>
+<p>相関が高い2列と、相関が低い2列の散布図を、左右に並べてみてください。それぞれの点の雲に、いちばん長く伸びる向きの矢印を引くと、違いが見えます。2節の、隣り合う2画素（相関0.882）の散布図が手本になります。</p>
 </details>
 <details>
 <summary>
 詰まったら
 </summary>
-<p>reshapeなら、たとえば「卵をパックに詰める」を描けます。 1列に並んだ12個の卵を、3×4のパックに詰めます。前から順に、1段目に4個、2段目に4個、3段目に4個です。パックから出して並べ直せば、もとの1列に戻ります。1節の、12個を3行4列にする例と、784個を28×28の字にする例が手本になります。</p>
+<p>同じ数の並びを、形を替えて2通りに描いてみてください（1行に12個と、3行4列）。横に形（12、3×4）を書き添え、1枚の字（28×28）や、字を積んだ表（枚数×784）の形も並べると、違いが見えます。1節の、12個を3行4列にする例と、<code>X_tr.shape</code>が手本になります。</p>
 </details>
 <hr>
 </section>
@@ -4272,7 +4269,7 @@ dtype: int64</code></pre>
 <section id="どの字と取り違えるか" class="level3">
 <h3 class="anchored" data-anchor-id="どの字と取り違えるか">どの字と、取り違えるか</h3>
 <p>50本 → 1-近傍法（5節の<code>pipe</code>）で、テストの750枚を読みます。正しい字と読んだ字の組を表に数えると（混同行列、第6回）、どの字とどの字を取り違えやすいかが見えます。</p>
-<div id="97fd2953" class="cell" data-execution_count="58">
+<div id="30367d22" class="cell" data-execution_count="58">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb82"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb82-1"><a href="#cb82-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.metrics <span class="im">import</span> confusion_matrix</span>
 <span id="cb82-2"><a href="#cb82-2" aria-hidden="true" tabindex="-1"></a>pred <span class="op">=</span> pipe.predict(X_te)</span>
 <span id="cb82-3"><a href="#cb82-3" aria-hidden="true" tabindex="-1"></a>labels <span class="op">=</span> np.unique(y)</span>
@@ -4450,7 +4447,7 @@ dtype: int64</code></pre>
 <section id="読み違えた字を見る" class="level3">
 <h3 class="anchored" data-anchor-id="読み違えた字を見る">読み違えた字を見る</h3>
 <p>読み違えたテストの字の番号を<code>miss</code>にためて、先頭の8枚を並べます。</p>
-<div id="fc577e16" class="cell" data-execution_count="59">
+<div id="d3d16ac6" class="cell" data-execution_count="59">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb83"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb83-1"><a href="#cb83-1" aria-hidden="true" tabindex="-1"></a>miss <span class="op">=</span> np.where(pred <span class="op">!=</span> y_te)[<span class="dv">0</span>]</span>
 <span id="cb83-2"><a href="#cb83-2" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="dv">2</span>))</span>
 <span id="cb83-3"><a href="#cb83-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">8</span>):</span>

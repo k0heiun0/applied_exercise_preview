@@ -4328,29 +4328,26 @@ KIX [&#39;NGS&#39;, &#39;JFK&#39;, &#39;HND&#39;] 0.67</code></pre>
 </section>
 <section id="課題提出" class="level2">
 <h2 class="anchored" data-anchor-id="課題提出">課題（提出）</h2>
-<p>提出するもの：絵2枚（画像ファイル）。今日の重要概念の、統計とPythonを1枚ずつです。提出フォームから出してください。期限はありません。</p>
+<p>提出するもの：画像2枚。提出フォームから出してください。期限はありません。</p>
 <p>コードは書きません。上手な絵である必要はありません。紙に手で描いて写真を撮っても、描画アプリで描いてもかまいません。</p>
-<section id="今日の重要概念2つ" class="level3">
-<h3 class="anchored" data-anchor-id="今日の重要概念2つ">今日の重要概念（2つ）</h3>
-<ul>
-<li>統計：ハブ（hub）。ほかよりけた違いに多くの点とつながる、少数の点。ハブがあるとネットワークは狭くなり、ハブを外すと分かれる（2・4・7節）</li>
-<li>Python：隣接リスト（adjacency list）。キーが点、値が隣の点のリストの辞書。線を1本読むたびに、両端のリストに相手を足して作る（1節）</li>
-</ul>
-</section>
 <section id="今日の2枚絵にする" class="level3">
 <h3 class="anchored" data-anchor-id="今日の2枚絵にする">今日の2枚（絵にする）</h3>
-<p>2つの重要概念を、1枚ずつ絵にしてください。その考えが1枚で伝わる絵です。数式やコードは描かなくてかまいません。半年後の自分が見て、何の話だったか思い出せる絵を目指します。</p>
+<ol type="1">
+<li>「ネットワーク分析におけるハブ」を理解するのに役立つ画像を1枚提出してください。</li>
+<li>「隣接行列と隣接リスト」とはどのようなものかを表す、または理解するのに役立つ画像を1枚提出してください。</li>
+</ol>
+<p>1枚で考えが伝わる絵にします。数式やコードは描かなくてかまいません。</p>
 <details>
 <summary>
 詰まったら
 </summary>
-<p>ハブなら、たとえば「町のバス路線」を描けます。 ほとんどのバス停は数路線だけで、駅前のバスターミナルにだけ路線が集まります。ターミナルで乗り換えれば、町のどこへでも少ない回数で行けます。ターミナルが閉まると、町のバスはばらばらに分かれます。ハブはもともと、自転車の車輪の真ん中（スポークが集まる所）を指す言葉です。2節の地図（赤い丸）と、7節でハブを20外すと88個に分かれた結果が手本になります。</p>
+<p>ハブのあるネットワークと、ないネットワークを並べ、それぞれから1点を外してみてください。何回で行けるかと、外したあとに分かれるかが見えます。2節の地図（赤い丸）と、7節でハブを外していった結果が手本になります。</p>
 </details>
 <details>
 <summary>
 詰まったら
 </summary>
-<p>隣接リストなら、たとえば「クラスの連絡網」を描けます。 名前ごとに、電話をかける相手の一覧が並びます。新しくつながったら、2人の一覧の両方に、相手の名前を足します。名前を引けば、すぐに隣がわかります。1節の、5本の線から隣接リストを作る例が手本になります。</p>
+<p>小さなネットワークを1つ描き、その横に、点×点の表で線があるマスに1を書いたもの（隣接行列）と、点ごとの隣の一覧（隣接リスト）を並べてみてください。1節の4空港の例と、7節の隣接行列が手本になります。</p>
 </details>
 <hr>
 </section>
@@ -4360,7 +4357,7 @@ KIX [&#39;NGS&#39;, &#39;JFK&#39;, &#39;HND&#39;] 0.67</code></pre>
 <section id="日本の空港だけ" class="level3">
 <h3 class="anchored" data-anchor-id="日本の空港だけ">日本の空港だけ</h3>
 <p>世界のネットワークから、日本の空港だけを取り出します。国内線のつながりで、要の空港はどこでしょうか。</p>
-<div id="7a85dde6" class="cell" data-execution_count="60">
+<div id="fad55356" class="cell" data-execution_count="60">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb101"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb101-1"><a href="#cb101-1" aria-hidden="true" tabindex="-1"></a>jp <span class="op">=</span> []</span>
 <span id="cb101-2"><a href="#cb101-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> x <span class="kw">in</span> info[info[<span class="st">&#39;国&#39;</span>] <span class="op">==</span> <span class="st">&#39;Japan&#39;</span>].index:</span>
 <span id="cb101-3"><a href="#cb101-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> x <span class="kw">in</span> H:</span>
