@@ -3390,7 +3390,7 @@ window.Quarto = {
 <li>出力：「セットアップ完了」の表示</li>
 </ul>
 <p><code>try:</code>から先は、日本語表示の道具が動かなくなったときの保険で、中身は読まなくてかまいません。</p>
-<div id="b6995472" class="cell" data-execution_count="2">
+<div id="d890082f" class="cell" data-execution_count="2">
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 日本語が図の中で □ になるのを防ぐ</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="op">%</span>pip install <span class="op">-</span>q japanize<span class="op">-</span>matplotlib</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> matplotlib <span class="im">import</span> font_manager <span class="im">as</span> fm</span>
@@ -3439,7 +3439,7 @@ window.Quarto = {
 <div class="cell-output cell-output-stdout">
 <pre><code>
 [notice] A new release of pip is available: 26.2.1 -&gt; 26.3
-[notice] To update, run: pip install --upgrade pip
+[notice] To update, run: python -m pip install --upgrade pip
 Note: you may need to restart the kernel to use updated packages.
 セットアップ完了</code></pre>
 </div>
@@ -5091,7 +5091,7 @@ d_{ij} = \sqrt{\sum_{k=1}^{4} (t_{ik} - t_{jk})^2}
 <summary>
 詰まったら
 </summary>
-<p>辞書を名前の札の付いた箱、リストを番号の付いた列として、箱の中に箱や列が入る形を描いてみてください。APIに問い合わせると、この形のデータが返ってきます。1節の、都市の気候のJSONの図が手本になります。</p>
+<p>辞書をキーの付いた箱（キーと値の組）、リストを番号（インデックス）の付いた列として、箱の中に箱や列が入る形を描いてみてください。APIに問い合わせると、この形のデータが返ってきます。1節の、都市の気候のJSONの図が手本になります。</p>
 </details>
 <hr>
 </section>
