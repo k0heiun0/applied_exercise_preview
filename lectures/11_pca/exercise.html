@@ -3373,7 +3373,7 @@ window.Quarto = {
 <li>出力：「セットアップ完了」の表示</li>
 </ul>
 <p><code>try:</code>から先は、日本語表示の道具が動かなくなったときの保険で、中身は読まなくてかまいません。</p>
-<div id="0c9e17f9" class="cell" data-execution_count="2">
+<div id="c7caae4e" class="cell" data-execution_count="2">
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 日本語が図の中で □ になるのを防ぐ</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="op">%</span>pip install <span class="op">-</span>q japanize<span class="op">-</span>matplotlib</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> matplotlib <span class="im">import</span> font_manager <span class="im">as</span> fm</span>
@@ -4544,7 +4544,7 @@ dtype: float64</code></pre>
 <section id="近い字で読めるか" class="level2">
 <h2 class="anchored" data-anchor-id="近い字で読めるか">4. 近い字で、読めるか？</h2>
 <p>ここから、段4「k近傍法で読む」（4節）です。問いは、784個の数のままで、近い字を探して、何の字か読めるか、です。</p>
-<p>第1の向きは字の形、第2は墨の量でした。50本で、字はほぼ戻ります。でも、縮めて読めるかを測るには、まず読む方法と物差しが要ります。この段では、784個のまま読みます。</p>
+<p>第1の向きは字の形、第2は墨の量でした。50本で、字はほぼ戻ります。でも、縮めて読めるかを測るには、まず読む方法と評価指標が要ります。この段では、784個のまま読みます。</p>
 <section id="近い字で読む" class="level3">
 <h3 class="anchored" data-anchor-id="近い字で読む">近い字で読む</h3>
 <ul>

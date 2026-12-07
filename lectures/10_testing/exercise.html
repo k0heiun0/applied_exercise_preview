@@ -3380,7 +3380,7 @@ window.Quarto = {
 <li>出力：「セットアップ完了」の表示</li>
 </ul>
 <p><code>try:</code>から先は、日本語表示の道具が動かなくなったときの保険で、中身は読まなくてかまいません。</p>
-<div id="d1f746fc" class="cell" data-execution_count="2">
+<div id="62e64562" class="cell" data-execution_count="2">
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 日本語が図の中で □ になるのを防ぐ</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="op">%</span>pip install <span class="op">-</span>q japanize<span class="op">-</span>matplotlib</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> matplotlib <span class="im">import</span> font_manager <span class="im">as</span> fm</span>
@@ -3556,8 +3556,8 @@ DATA_DIR <span class="op">=</span> (<span class="st">&#39;https://raw.githubuser
 </ul>
 </section>
 </section>
-<section id="物差しは2つ差と比" class="level3">
-<h3 class="anchored" data-anchor-id="物差しは2つ差と比">物差しは2つ：差と比</h3>
+<section id="指標は2つ差と比" class="level3">
+<h3 class="anchored" data-anchor-id="指標は2つ差と比">指標は2つ：差と比</h3>
 <ul>
 <li>差：<span class="math inline">\(\hat{p}_A - \hat{p}_B\)</span>。何ポイント違うか（1ポイント＝1%の差）</li>
 <li>比：<span class="math inline">\(\hat{p}_A / \hat{p}_B\)</span>。何倍か</li>
@@ -4768,7 +4768,7 @@ Name: proportion, dtype: float64</code></pre>
 <summary>
 詰まったら
 </summary>
-<p>p値なら、たとえば「くじ引きの箱」を描けます。 当たりの札とはずれの札が、AとBに関係なく入っています。何度も引き分けて、差の山を作り、実際の差に旗を立てます。旗より外に出た分が、p値です。山の外れに旗があれば「偶然では出にくい」と言えます。2節の、混ぜた差のヒストグラムが手本になります。</p>
+<p>p値なら、たとえば「壺モデル（urn model）」を描けます。 クリックした観測値（1）の玉と、しなかった観測値（0）の玉が、AとBに関係なく入っています。何度も引き分けて、差の山を作り、実際の差に旗を立てます。旗より外に出た分が、p値です。山の外れに旗があれば「偶然では出にくい」と言えます。2節の、混ぜた差のヒストグラムが手本になります。</p>
 </details>
 <details>
 <summary>

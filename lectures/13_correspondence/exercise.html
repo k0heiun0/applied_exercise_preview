@@ -3377,7 +3377,7 @@ window.Quarto = {
 <li>出力：「セットアップ完了」の表示</li>
 </ul>
 <p><code>try:</code>から先は、日本語表示の道具が動かなくなったときの保険で、中身は読まなくてかまいません。</p>
-<div id="a1fb5526" class="cell" data-execution_count="2">
+<div id="c34c9279" class="cell" data-execution_count="2">
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 日本語が図の中で □ になるのを防ぐ</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="op">%</span>pip install <span class="op">-</span>q japanize<span class="op">-</span>matplotlib</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> matplotlib <span class="im">import</span> font_manager <span class="im">as</span> fm</span>
@@ -4409,7 +4409,7 @@ True      2672   2108
 </section>
 <section id="クラメールのv" class="level3">
 <h3 class="anchored" data-anchor-id="クラメールのv">クラメールのV</h3>
-<p>p値は、差の大きさではありません（第10回）。関係の強さは、別の物差しで測ります。</p>
+<p>p値は、差の大きさではありません（第10回）。関係の強さは、別の指標で測ります。</p>
 <p><span class="math display">\[
 V = \sqrt{\frac{\chi^2}{n\,(k-1)}}
 \]</span></p>
@@ -4601,7 +4601,7 @@ True     5068   4002
 </section>
 <section id="どのマスがずれている" class="level2">
 <h2 class="anchored" data-anchor-id="どのマスがずれている">4. どのマスがずれている？</h2>
-<p>ここから、段3「ずれを測る」（4節）です。問いは、どのマスのずれが大きいか。本数の少ないマスと、多いマスを同じ物差しで比べるには、です。</p>
+<p>ここから、段3「ずれを測る」（4節）です。問いは、どのマスのずれが大きいか。本数の少ないマスと、多いマスを同じ尺度で比べるには、です。</p>
 <p>3節では、映画1本を1回だけ数えた表で検定し、10ジャンルすべてで、年代との関係は偶然ではないと分かりました。ここからは年代×ジャンルの表に戻り、どのマスがどれだけずれているかを測ります。倍率では、期待が2本のマスの3倍と、期待が500本のマスの1.2倍は、どちらが大きなずれでしょうか。</p>
 <section id="標準化残差" class="level3">
 <h3 class="anchored" data-anchor-id="標準化残差">標準化残差</h3>
@@ -4981,7 +4981,7 @@ Name: 2015.0, dtype: float64</code></pre>
 [ 0.494 -0.095]</code></pre>
 </div>
 </div>
-<p>同じ座標になりました。補助点は、表の行と同じ物差しで置かれています。</p>
+<p>同じ座標になりました。補助点は、表の行と同じ座標系で置かれています。</p>
 </section>
 </section>
 <section id="地図に補助点を置く" class="level3">
@@ -5032,7 +5032,7 @@ dtype: float64</code></pre>
 </div>
 </div>
 <blockquote class="blockquote">
-<p>重要：あとから置く行（補助点）は、地図の軸を作り直さず、今の物差しで置く。表の行と同じ式なので、同じように読める。</p>
+<p>重要：あとから置く行（補助点）は、地図の軸を作り直さず、今の座標系で置く。表の行と同じ式なので、同じように読める。</p>
 </blockquote>
 </section>
 <section id="todo④条件を書く予想-実行-比べる" class="level3">
@@ -5204,7 +5204,7 @@ Name: 1930, dtype: float64</code></pre>
 <p>地図で近く見えた年代とジャンルを、倍率の表で確かめました。でも地図は、ずれの表を2つの次元に縮めた近似です。別の方法、第8回の階層的クラスタリング（hierarchical clustering）でも、同じまとまりが出るかを確かめます。</p>
 <section id="ジャンルを年代の内訳で表す" class="level3">
 <h3 class="anchored" data-anchor-id="ジャンルを年代の内訳で表す">ジャンルを、年代の内訳で表す</h3>
-<p>各ジャンルの映画が、どの年代に何割あるか（年代の内訳）を、9つの数で表します。割合なので、本数の多いドラマも、少ないSFも、同じ物差しで比べられます。内訳の似たジャンルどうしを、近い順につなぎます（ウォード法）。</p>
+<p>各ジャンルの映画が、どの年代に何割あるか（年代の内訳）を、9つの数で表します。割合なので、本数の多いドラマも、少ないSFも、同じ尺度で比べられます。内訳の似たジャンルどうしを、近い順につなぎます（ウォード法）。</p>
 </section>
 <section id="お手本年代の内訳" class="level3">
 <h3 class="anchored" data-anchor-id="お手本年代の内訳">お手本：年代の内訳</h3>
