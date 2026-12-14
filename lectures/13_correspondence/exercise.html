@@ -2783,7 +2783,7 @@ Note: you may need to restart the kernel to use updated packages.
 <h4 class="anchored" data-anchor-id="行ずつ読む-4">1行ずつ読む</h4>
 <ul>
 <li>1行目：写しを作る</li>
-<li>2行目：ジャンルの列を、1本ずつ「|」で分けてリストにする（<code>str.split</code>は列のすべての行に<code>split</code>を当てる）</li>
+<li>2行目：ジャンルの列を、映画1本ずつ「|」で分けてリストにする（<code>str.split</code>は列のすべての行に<code>split</code>を当てる）</li>
 <li>3行目：リストの1つずつを1行にする（<code>explode</code>）。題名や年代は、同じ値が写される</li>
 <li>4・5行目：行の数は9,682から21,972に増えた。先頭5行を見る</li>
 </ul>
@@ -4558,7 +4558,7 @@ Sci-Fi  0.160  0.178  0.273  0.251</code></pre>
 <section id="行ずつ読む-25" class="level4">
 <h4 class="anchored" data-anchor-id="行ずつ読む-25">1行ずつ読む</h4>
 <ul>
-<li>1行目：つなぎ方を<code>&#39;single&#39;</code>（単連結。いちばん近い2本の距離でつなぐ）にして、<code>Z_s</code>にしまう</li>
+<li>1行目：つなぎ方を<code>&#39;single&#39;</code>（単連結。2つの群のいちばん近い2点の距離でつなぐ）にして、<code>Z_s</code>にしまう</li>
 <li>2〜4行目：ウォード法のときと同じく、樹形図を描く</li>
 <li>5行目：最後の3回のつなぎの距離</li>
 </ul>
