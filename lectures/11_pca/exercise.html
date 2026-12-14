@@ -2981,6 +2981,30 @@ DATA_DIR <span class="op">=</span> (<span class="st">&#39;https://raw.githubuser
 <p>点は、右上がりに細長く分布しています（相関0.882）。417番目が濃い字は、418番目も濃いのです。2つの数は、ほぼ同じことを言っています。</p>
 </section>
 </section>
+<section id="隣が似ていることを使う処理フィルタ" class="level3">
+<h3 class="anchored" data-anchor-id="隣が似ていることを使う処理フィルタ">隣が似ていることを使う処理：フィルタ</h3>
+<p>画像の処理では、各画素を、まわりの画素との計算で置き換えることが多くあります。これをフィルタと呼びます。隣の画素が似ているから、こうした計算が意味を持ちます。例を2つ見ます。</p>
+<p>平均フィルタは、まわり3×3の9個の濃さの平均で、その画素を置き換えます。<span class="math inline">\(r\)</span>行<span class="math inline">\(c\)</span>列の画素の濃さを<span class="math inline">\(x_{r,c}\)</span>とすると、</p>
+<p><span class="math display">\[
+\tilde{x}_{r,c} = \frac{1}{9}\sum_{a=-1}^{1}\sum_{b=-1}^{1} x_{r+a,\,c+b}
+\]</span></p>
+<p>です。隣の画素が似ているので、字の形はほぼそのまま残り、細かいかすれ（雑音）はならされます。</p>
+<p>差分フィルタは、隣との差を取ります。ここでは右隣との差の絶対値<span class="math inline">\(d_{r,c} = |x_{r,c+1} - x_{r,c}|\)</span>です。隣と似ている場所は0になり、墨の端（輪郭）だけが残ります。</p>
+<p>下の図は、訓練の0枚目の字に、2つのフィルタをかけたものです。</p>
+<div id="7a8734b0" class="cell" data-cellview="form" data-quarto-private-1="{&quot;key&quot;:&quot;jupyter&quot;,&quot;value&quot;:{&quot;source_hidden&quot;:true}}" data-tags="[&quot;remove-input&quot;]" data-execution_count="16">
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img role="img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABJEAAAGnCAYAAAAHVcalAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAdhwAAHYcBj+XxZQAARD9JREFUeJzt3QmYZFV5P/7q2YCBgWHfRQFlBBUVxQVXFjUal7iEJCrGBVcUFSM/FzAhuKC4G3fUiBskGhOTYAQ14gJu4C4KAgoCMgjDzDgDwzD1f76V5/b/djPTp053VXfPzOfzPPUw07x9q6aq+9573vOe94x0u91uBwAAAAAmMGei/wkAAAAAkkgAAAAA9EUlEgAAAABFkkgAAAAAFEkiAQAAAFAkiQQAAABAkSQSAAAAAEWSSAAAAAAUSSIBAAAAUCSJBAAAAECRJBIAAAAARZJIAAAAABRJIgEAAAAgiQQAAADA1KlEAgAAAKBIEgkAAACAIkkkAAAAAIokkQAAAAAokkQCAAAAoEgSCWbYr371q85xxx3Xe7z61a+e6ZcDMOq2227rfPzjH+9ceeWV3hUAZtX981577dV7nHrqqTP9cphmt956q/d8BkkiwQy76qqrOv/0T//Ue3z4wx+e6ZcDbKK++MUvdh7zmMf0HkkM9ePCCy/sPOc5z+nc5S536Rx44IGdbrc79NcJwHD97Gc/68yfP7+z2267de51r3t1Vq9ePWvf8p/85Ce9CY3x8rXf//73vceyZcvu8P//93//t/O+972vc8MNN0zTK2UyzjvvvM5jH/vYzsknn1z1fS960Ys6S5Ys6SUQr7jiCm/+NJs33U8IAEy/VBP9z//8T+/P9773vfv6nnPPPXf0z7vssktnZGRkaK8P+vXyl7+8l9B81KMe1XnEIx7R2Xrrrb15UOF73/teZ+3atZ0//OEPne22266z1VZbDXWy9PGPf/yEMbm2/O3f/m3nZS972eh15itf+Urn9a9/fef73/9+L8HwD//wD1XPm/gkkl7xild0Tj/99M7xxx/fGbSch/KYM0ddxmScddZZnb/6q78avd940pOe1Lnvfe/b18/Upz71qV4i8aSTTur9zLzuda+b1GtgciSR6Pz3f/9357Wvfe20vRM5kR955JHeeWCjTcbkRmemvfKVr+wcc8wxQ32OdhLpIQ95yFCfC/px0003dT7wgQ901qxZ03nPe97Tec1rXtN505ve5M2DCknMNB784AcPfdnRj3/8476Sw9tss03nuc997ujExQ9/+MPen9/85jd3nvzkJ3cOPvjgviutkkCKJHie8IQndAblmmuu6bzlLW/pXHzxxZ0f/ehHnS996Uu9ZDb1jj766M4XvvCFztlnn91Laj772c/uXHTRRZ25c+dO+H15/5vqtFTSaQcy/SSR6Nx44419ndwHZX0lpwAbi1tuuWVaz5kbcv311w/1+DfffPOYgcYjH/nIoT4fs0cSNOvWrev9ed68eb3HbJq5zutrPOtZz5rR1wMbo/a5fTonCDLxkcqgtlQgNdfU+9///qNfT8XsC1/4ws773//+XsLghBNO6C196sff//3fj/75xS9+cW9J9qAsXLiw14KiOUdm2bck0uR95CMf6XznO9/pXH311b2li//8z//cW0a/IUncfehDH+r9Odemj33sY72lmUyv2XNXwIx53OMe18umT5dBnsjX5/LLL++djHJB+u1vf9tZunRp509/+lMvq7399tt3dthhh8497nGPzgMe8IDOoYceqgweqD6HTfacmcTPox/96NG/54Z4xx13nNSx9txzz84w/fu//3vn9ttv7/1522237TzsYQ8b6vMxe2RmN01r4wUveEHngx/8YGe2yOCtkYHbAQccMKOvBzY2mSDIQLzx8Ic/fNqee+eddx6znDpVSs25punPNH5JWnr4pWfTV7/61c75559fvBZlDPD5z3++9+eddtqptyRukBYvXtyriGruA5JE2hj88Y9/7FxwwQWdH/zgB70eQqmoWrlyZa8CKP+mjJH23Xff3vjoQQ96UO/zmA65v0iisKkWe8Mb3tD5m7/5m86WW255h9gsHUwvpObeJMscDznkkGl5nYwliUTvpJHHxixrunOT+7nPfa5zySWXVM0mPO1pT+vdJOeEOVmf/OQnO+94xzsm9b05gTdWrFjRd6+S9UlZf0pDgeHZYostJv17mpm2toMOOmjabtQmMzvYSDNuM30bv0yqtKvoMhhbsGBBZ2Nxzjnn9JapNF7ykpfM6OuBjdHXvva10UF4JiP233//GXstScCkujfS42y8JIGe/vSndz760Y/2zlU///nPi0mkd77znaN/TmPtyU7UTCQJ7CaJlMTMbJUk3ac//enOmWee2fnmN785+rmXpMfQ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u2a2K7By/DQ+n0zfu/e9731jqqJSHJBzd0k+/+Y1ZLIiE2O1vXUZLEkk7iCl+Tl5N70xMmAYdClge5Y6S89K637Tu6PpM5FZxlwgn/nMZ/bW5+YCk3LXSIVSLkQ1J7bs2JDBUXttbi4QSShNZ18HgEHIVr85n41PIKUHQhIKOXduaDvgnI9z/s+NZpovP+EJT+jdrNckCLIcrr1EIZscDEOe53Wve12vorXd4DuJsfTIOeywwzqbs1zDM8hsfxbp5zGZyqwkBTNAyQC1LbPaSVZO15LFyEAyyxbbOwQ95CEP6fXsmi2DO5gOOVfn9y/nvySQ0vssOx3Odlk5kPN3lqelijH32uld1CRscu5Oj6cslUqCJLttppqyqVA6/vjje2OD6dBOyOX5s9RussvBhrWUMf2eMmGQqq1UF+e9S8Io/y+PRq6X97rXvfo+dpaupdKt3feu6a+UpXS18hm2J/lzL5LPsh/tzZWyBH9znyCaFbrQsm7duu7znve83I2PPs4444zie3T88cePxr/gBS8oxp922mmj8fe+9737+gye//znj3ld++yzT3ebbbYZ87XTTz+978/z4osv7j71qU/tjoyMjDnGokWLuv/1X//VnU6Pe9zjRp//bW9727Q+NzB9rrrqqjHnm2uvvXYoz3PBBRf0jr9gwYLu0572tO5Xv/rVvr/3xhtv7C5dunTSz/2jH/1o9N+38847dwfttttu6374wx/u7r333mPeyzzuda97dX/zm990Z6Oc25vXedBBBw39Wv6sZz1rzHuT57z11lv7+v4DDjhg9PsOPPDA7rbbbnuH9zrX5H6PNyj/9E//1N1iiy3GvI4nP/nJ3dWrV0/r64DZIvffuR++5JJLNhhz8MEHj/6+/Nu//duUn/PRj3706PE+8IEPFOMvvfTS0fgTTjhhg3E333xz9xnPeEb3hhtuGPP1K664ojtnzpze9++1117dVatW9WLy78pj++237/2/efPmjX4tj+Z7MlZofz2Pfl53LF++vLvddtuNvv6MGV7/+td3V65c2Z0tvvCFL4w5J+64447d3XbbbczX8pmtXbu2r+P94Q9/6J544om98dD48/5rX/va3vWl1i9/+cve62qOc8973rO7YsWKvr//nHPOGf3eQw45pPr5GTyVSIxauXJlb1bjrLPOGv1aekwMY91xu+9Qv7PUKYHMcoVmh4XMTIxv+NbskrM+KfX82c9+1ls3nJmbprxz/IxDyiwH0SwbYKZk15b0tcvytNoeDlPplxPt3S0H2SMnywgyI5qt3Nv9eBqpuvnoRz/aW8q2Octsea7laazbyIz/pz71qUlV6rSrdCO9VrK8IcsopnMb8Cw5H18JlYbwqZrbUG8u2NSddtppvcqYTWE3wmwyc+aZZ97h66l8aXZoy6Y8qURJU/2sJBjf/2f815rxzfivtytbJpJz51vf+tZehU+k6isbFWSFxJOe9KTeNTZVManW3VCF70TymtNSI5VDk712pTIz7TeaMVCzyVDjyCOP7C17nGjH6lR2ZnyVViZf+9rXRqu+GlnhkcbXqR6qld210xy9eV1Zhvff//3fvb6MbLwkkeg555xzeluDtm/MU07avgnt14UXXthZvnz5mB3HxvevaK/h7nfXt5Suplw9J/OcLJuTUUoz0yfpsY997Hq/L/2TskY4iatcSNYnJ8dsT51toHPBANjYpb/EoGUJQm5EN7TRQgb7Sfg3DjnkkCk/Z5Yr51r0uc99bszOMO2eBxlITXXHsU1B+g3mfcjuqu3rW66dgyj/T3IyW2lPtJX0IOVeIjuvZvlLen01MojMZ97e0hw2R/n93hQSSBuSpVmZHIjHP/7xo0mMLN+7+OKLJ/zeLMlOv9T09MuW8m01Gz6kEXSOk00UmuRKrkVpn5FHewImj3wmSdgn4ZRHEmD5vuaRc1mupflvc7ycy9qNq2tlmdiSJUt6Peua3VezTDBfT3JpfdfsTMrk9WdSvd1mZLzsxJlz8GSWQmcjhiTamuXHeX+SQNKraOMnibQZS/Y7Wef0k8jOB23ZBSEVSf1mxds9iJLtT3+ErHNOIikDjvRmSKY9N7jjEznZprNfOVa2a8xJMpVIeX15nonkZjezGOuT3Xsy0EqfiDvf+c59vw6AzVF60iVpn6R+zr95pDIlg/r0sxi/40561k1FbtrbO2+2ZdY314JcEzb36qNG+hf+7//+7+jf8zmlAWka19bIDm7pn9HM/ue9TrVvPo+JZrMHJTv3ZKY/9yfjE4dJTKaqKgMmoE4mTFPNORWZLJgOOXc1GwMk6dMkkyJJkVJivKlQTMXLVJPo6d2T3SBTCZWeqc1mPuPPW+N3HetXVkpMVSbT80gPu1TuZlwz0fk6O+JltUn6UY2X78vmBUlA1YzT2rJbajZmSr+myNgw1aQ1fZmYxYawRI5Z7utf/3qvl0F6VYxf65r+GW984xur17ueeeaZdzhWP4/73ve+fa/RnYonPOEJo8+Ztc3pQfSpT32qt656Ot/3d7/73d1vfetb3WXLlo3p73HXu951Un2dgI3LdPVEGpazzjqr7/P7c57znCk/X3ompHdC+7jpb/HCF76we+WVV3Y3JtPRE+m6667r9YVq+lGdf/75kz7Wueee2zvGn/3Zn01rn6lPfOIT3YULF97h52nu3Lm9XiRr1qyZttcCm4J2T6RBPwbZE6ntYx/7WK/HUb4n54Pvf//71f/urbfeuvf9RxxxRHeQcl1K79RXv/rVvfHE/vvv391qq62m9D7utNNO3Znw/ve/f/Q1zJ8/v/vABz6w17f2mmuumdJxL7/88jH963bffffuT37yk0kfT0+k2Ucl0mYoux2kfDGVSG3JOGeZ2GR6WGT2M9sp59HeDnN9UoKaGYHstnbsscdOy6xmtglNOeVDH/rQzsEHHzwj/RNSgdXehSAZ+fQqSbl+e2tqy+mA2Srnz5L0ljvuuOPG7MIyWZlBTh+7+9///r3S/PTAOeaYYza4XHpzt+uuu/YqkfLep9pgKlt9p49GlrhP9zUp/T1SfdbMzOeeJf0Z04fkgAMOmNbXApuaVPdNtrKkka3W273vBinVj6l6zO97U02Zpcypmpktcl1qqn7aUtGTysksU0slUMZZTTVnewfRZpnb+h45302n9JrLapGM/bJceVBVvXe5y10673rXu3q7u2XMl36zzRK2VJhlmXKN9tgyffomU1nWrDxhMCSRNkMPf/jDe7/YuclPMiXJnFe/+tVT2g45J/k0cY1ly5b1yjlT6tkkqvL/s+QhCaSZWHaQG+umJHamjO/9lJ5O45vfxWy6UAKMXx6cG7jcGOfRvvlND4j05phqY+713YzmOZNE2pjtt99+vaXiMZXkTkne/49//OMDOdZMTGokQZieGeljco973KO3fHIQvbWA/zufTnVp17DOC1dffXWv51GzJDfjhfRQzST3xiDjnDw2JklaZTw4rARVliEeddRRY96XpUuXrrcBer8yvpzM9z/kIQ+Z9HNyR5JIm6nMIqQSJpU56ZI/SIsXL+49GCtrk5Osy4kvTb6vvfbaO/SVyon8vve9r7cONlE537Zn1DbGG8673/3u0/68G3sCqamwyYOyvffeu3PJJZeoOIMBeNjDHjZaBVLTUHpDkuBtGjUPMiGeKp6LLrqo9+e83vQeynOx8coOduNlZ89HPOIR0/5aaneqZWIjWdNWiAGGIOWuTRO+LOnLhXgy24MCAMBslMqTk046qffnVKVkeeqGfOUrX+k11T/jjDN6k91TceKJJ/Z2Qcsy2CyrAgZHEgkAAACAounvLgwAAADARkcSCQAAAIAiSSQAAAAAiiSRAAAAACiSRAIAAACgSBIJAAAAgCJJJAAAAACKJJEAAAAAKJJEAgAAAKBIEgkAAACAIkkkAAAAAIokkQAAAAAokkQCAAAAoEgSCQAAAIAiSSQAAAAAiiSRAAAAACiSRAIAAACgSBIJAAAAgCJJJAAAAACKJJEAAAAAKJJEAgAAAKBIEgkAAACAIkkkAAAAAIokkQAAAAAokkQCAAAAoEgSCQAAAIAiSSQAAAAAiiSRAAAAACiSRAIAAACgSBIJAAAAgCJJJAAAAACKJJEAAAAAKJJEAgAAAKBIEgkAAACAIkkkAAAAAIokkQAAAAAokkQCAAAAoEgSCQAAAIAiSSQAAAAAiiSRAAAAACiSRAIAAACgSBIJAAAAgCJJJAAAAACKJJEAAAAAKJJEAgAAAKBIEgkAAACAIkkkAAAAAIokkQAAAAAokkQCAAAAoEgSCQAAAIAiSSQAAAAAiiSRAAAAACiSRAIAAACgSBIJAAAAgCJJJAAAAACKJJEAAAAAKJJEAgAAAKBIEgkAAACAIkkkAAAAAIokkQAAAAAokkQCAAAAoEgSCQAAAIAiSSQAAAAAiiSRAAAAACiSRAIAAACgSBIJAAAAgCJJJAAAAACKJJEAAAAAKJJEAgAAAKBIEgkAAACAIkkkAAAAAIrmlUMAAOqtW7duqPG15syZM9R4AIBNnbsjAAAAAIokkQAAAAAokkQCAAAAoEgSCQAAAIAiSSQAAAAAiiSRAAAAACiSRAIAAACgSBIJAAAAgCJJJAAAAACKJJEAAAAAKJpXDoF6S5cuHerbtvPOOw/1+ABM3cqVK6vily1bVhXf7Xar4rfddtuq+MWLF1fFj4yMVMUDMPVxRO24YNjHh02dSiQAAAAAiiSRAAAAACiSRAIAAACgSBIJAAAAgCJJJAAAAACKJJEAAAAAKJJEAgAAAKBIEgkAAACAIkkkAAAAAIokkQAAAAAokkQCAAAAoGheOQTqnXXWWVXxy5cvr4o//vjjq+K33nrrqnhg+tx6661V8XPm1M1/jIyMVMXPm+fSOCjdbrcqft26dVXxK1asGOrPTm38FltsMbSf+zVr1lTF33777UP9rGrfm9rfqwULFgztva99LbX/VmB6xxHHHHNMVfxnPvOZqvjnPe95VfHGHWzqXBUBAAAAKJJEAgAAAKBIEgkAAACAIkkkAAAAAIokkQAAAAAokkQCAAAAoEgSCQAAAIAiSSQAAAAAiiSRAAAAACiSRAIAAACgSBIJAAAAgKKRbrfb7QzIypUrq+KvvvrqqvglS5ZUviJmyqpVq6ria38MP/3pT1fFH3vssX3HXn/99VXHvuaaa6rib7zxxqG+l+vWrauK32KLLariFy5cWBW/22679R27/fbbVx17xx13rIqfM0fefDb6xje+MbSfqdh1112r4hcvXtzZXNSee9esWTPU8+Nvf/vbocbXqj1nzJ07t+/YW265Zaif1bx586rit9pqq6r4BQsWDPX11LyXtZ9V7XVsl112Geo5Z7vttquKHxkZqYrfVNWOI2rHKcYdM6f23rf2/FU7jli9enVV/BOf+MSq+LVr11bFb7nllkOJnUz8bbfdVhV/++23V8UvX758qOOa2nFTzVhlziY87th0/2UAAAAADIwkEgAAAABFkkgAAAAAFEkiAQAAAFAkiQQAAABAkSQSAAAAAEWSSAAAAAAUSSIBAAAAUCSJBAAAAECRJBIAAAAARZJIAAAAABTN6wzQUUcdVRX/9Kc/vSp+yZIlla+IDVm9enXVm3PxxRdXxX/729+uiv/1r39dFX/eeedVxZ988sl9x950001Vx16zZk1V/DbbbFMVf/e7370qfocddqiK32mnnTrDtHTp0r5jb7vttqpjr1ixoir+iCOOqIp//etfP9TPlv/zve99r+qt2Hvvvavi99lnn6r4O93pTlXxIyMjVfHr1q0b2vl6+fLlVceuPd/deOONVfE33HDDUI//u9/9bqjXvrlz51bF77777n3HLl68uOrYixYtGupr39h1u92+Y2+++eaqY9fG1/4e7rHHHlXxe+65Z1X8pur8888f6vnFuGNw59NLLrmk6r3/05/+VBW/yy67VMXvtttuVfGHHXZYVfwtt9xSFV97PagZe/z2t7+tOvauu+461Hua2nFH7c9C7b147Wf19a9/ve/YCy64oOrYL3/5yzeacYdKJAAAAACKJJEAAAAAKJJEAgAAAKBIEgkAAACAIkkkAAAAAIokkQAAAAAokkQCAAAAoEgSCQAAAIAiSSQAAAAAiiSRAAAAACiSRAIAAACgaF5ngO53v/tVxZ999tlV8TvssENV/Ny5c6viFy1aVBW/du3avmN///vfVx374osvror/wQ9+UBX/85//vCp+zZo1ndlkZGSkKn7XXXftO/YNb3hD1bGPPPLIqvh73OMeVfELFy6sit+crFixoir+Ix/5SFX84YcfXhX/P//zP1Xx22+/fVX8puraa6+til+6dGlV/I9//OOq+F122aUqfs6cuvmY22+/vSr+lltu6Tv25ptvrjr2TTfdNNT4ZcuWDfW9mT9/flV8t9utit9xxx2r4levXt137D777DPU17LtttsO9Vozb95AbyGn/LNw2223De3noPbn+NZbb62K/+Mf/1gVv+eee1bFb6oOOuigqvgLLrhgqD+Dq1atqorfaqutquL/8Ic/VMVff/31VfHr1q2rit9iiy2G9lktWLCgM0z777//UO87/uVf/qUqfsmSJVXxu+22W9+x++6770Y97th5552Hevyae6y4/PLLh/Zz9pSnPGWo445BUokEAAAAQJEkEgAAAABFkkgAAAAAFEkiAQAAAFAkiQQAAABAkSQSAAAAAEWSSAAAAAAUSSIBAAAAUCSJBAAAAECRJBIAAAAARZJIAAAAABSNdLvdbmdArrnmmqr4ww47rCr+yiuvrHxFDMq8efOq4nfaaaeq+Gc/+9lV8cccc0xV/Hve856+Y9///vdXHZtN16mnnloVf+ONN1bFv+Md76h8RZumT37yk1XxP/rRj6rif/zjH1fFr1q1qip+ZGSkKr72srtmzZq+Y2+//fahvvatt966Kn6bbbapit9hhx2q4vfaa6/OMO27775V8XvuuWffsQ960IOqjr1o0aKq+AULFgz1Z2G2qfm9WrFiRdWxf/KTn1TF//rXv66Kv/rqq6viTz755Kr4TdWDH/zgqvjPfOYzVfF3vvOdK18RG7J27dqqN2fZsmVV8V/60peq4ufOnTvU13PJJZdUxRt7bJpOrRxHvOQlL6mK33777TszRSUSAAAAAEWSSAAAAAAUSSIBAAAAUCSJBAAAAECRJBIAAAAARZJIAAAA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AAAUSSIBAAAAUCSJBAAAAECRJBIAAAAARZJIAAAAABRJIgEAAABQJIkEAAAAQJEkEgAAAABFkkgAAAAAFEkiAQAAAFAkiQQAAABAkSQSAAAAAEWSSAAAAAAUSSIBAAAAUCSJBAAAAECRJBIAAAAARZJIAAAAABRJIgEAAABQJIkEAAAAQJEkEgAAAABFkkgAAAAAFEkiAQAAAFAkiQQAAABAkSQSAAAAAEWSSAAAAAAUSSIBAAAAUCSJBAAAAECRJBIAAAAARZJIAAAAABRJIgEAAABQJIkEAAAAQJEkEgAAAABFkkgAAAAAFEkiAQAAAFAkiQQAAABAkSQSAAAAAEWSSAAAAAAUSSIBAAAAUCSJBAAAAECRJBIAAAAARZJIAAAAABRJIgEAAABQJIkEAAAAQJEkEgAAAABFkkgAAAAAFEkiAQAAAFAkiQQAAABAkSQSAAAAAEWSSAAAAAAUSSIBAAAAUCSJBAAAAECRJBIAAAAARZJIAAAAABRJIgEAAABQJIkEAAAAQJEkEgAAAABFkkgAAAAAFEkiAQAAAFAkiQQAAABAkSQSAAAAAEWSSAAAAAAUSSIBAAAAUCSJBAAAAECRJBIAAAAARZJIAAAAABRJIgEAAABQJIkEAAAAQJEkEgAAAABFkkgAAAAAdEr+P50auVMiiQvSAAAAAElFTkSuQmCC" width="585" height="212" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<blockquote class="blockquote">
+<p>重要：フィルタは、各画素を、まわりの画素との計算で置き換える。隣の画素が似ていることを使う、画像に固有の前処理（preprocessing）。</p>
+</blockquote>
+<p>主成分分析も、隣が似ていることを使います。2つの数を1つにまとめます。</p>
+</section>
 <section id="つの数で近似する" class="level3">
 <h3 class="anchored" data-anchor-id="つの数で近似する">1つの数で近似する</h3>
 <p>細長く分布する向きに、原点を通る直線を引きます。各点を、直線の上のいちばん近い点で置き換えます。すると、点は、直線の上の位置（主成分得点）1個で近似できます。2個の数が、1個になります。</p>
@@ -2999,10 +3023,10 @@ E = \sum_{i=1}^{n} \|\mathbf{x}_i - \hat{\mathbf{x}}_i\|^2
 <li>出力：主成分得点<code>t2</code>（2,250行1列）、戻した値<code>back</code>、誤差<code>err</code>と、ずれ全体の二乗和<code>tot</code></li>
 </ul>
 <p>まず、主成分分析の道具<code>PCA</code>を呼び出します。</p>
-<div id="876c0094" class="cell" data-execution_count="16">
+<div id="f142b24a" class="cell" data-execution_count="17">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.decomposition <span class="im">import</span> PCA</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="8cb12bb9" class="cell" data-execution_count="17">
+<div id="a02c98e5" class="cell" data-execution_count="18">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>pca2 <span class="op">=</span> PCA(n_components<span class="op">=</span><span class="dv">1</span>)</span>
 <span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>t2 <span class="op">=</span> pca2.fit_transform(two)</span>
 <span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>back <span class="op">=</span> pca2.inverse_transform(t2)</span>
@@ -3024,7 +3048,7 @@ E = \sum_{i=1}^{n} \|\mathbf{x}_i - \hat{\mathbf{x}}_i\|^2
 </section>
 <section id="中身を見る先頭の3枚" class="level4">
 <h4 class="anchored" data-anchor-id="中身を見る先頭の3枚">中身を見る：先頭の3枚</h4>
-<div id="e0f23ebb" class="cell" data-execution_count="18">
+<div id="512b8c08" class="cell" data-execution_count="19">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(two[:<span class="dv">3</span>].<span class="bu">round</span>(<span class="dv">3</span>))</span>
 <span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(t2[:<span class="dv">3</span>].<span class="bu">round</span>(<span class="dv">3</span>))</span>
 <span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(back[:<span class="dv">3</span>].<span class="bu">round</span>(<span class="dv">3</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -3054,7 +3078,7 @@ E = \sum_{i=1}^{n} \|\mathbf{x}_i - \hat{\mathbf{x}}_i\|^2
 <section id="失うのはずれ全体の0.059" class="level3">
 <h3 class="anchored" data-anchor-id="失うのはずれ全体の0.059">失うのは、ずれ全体の0.059</h3>
 <p>誤差と、ずれ全体の二乗和を並べて表示します。</p>
-<div id="56a7ab13" class="cell" data-execution_count="19">
+<div id="718239f3" class="cell" data-execution_count="20">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(err.<span class="bu">round</span>(<span class="dv">2</span>), tot.<span class="bu">round</span>(<span class="dv">2</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>41.25 701.08</code></pre>
@@ -3074,7 +3098,7 @@ E = \sum_{i=1}^{n} \|\mathbf{x}_i - \hat{\mathbf{x}}_i\|^2
 <li>入力：画素の番号<code>i</code>と<code>j</code></li>
 <li>出力：（相関係数, 誤差の割合）</li>
 </ul>
-<div id="b009998c" class="cell" data-execution_count="20">
+<div id="dfe9fb68" class="cell" data-execution_count="21">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="co"># @title 練習用の道具：2画素を1つの数で近似したときの誤差の割合（中身は読み飛ばしてよい）</span></span>
 <span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> pair_share(i, j):</span>
 <span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>    p <span class="op">=</span> X_tr[:, [i, j]]</span>
@@ -3092,7 +3116,7 @@ E = \sum_{i=1}^{n} \|\mathbf{x}_i - \hat{\mathbf{x}}_i\|^2
 <p>まず、予想を書いてください。離れた2画素では、誤差の割合はどうなるでしょうか。</p>
 <p>（ここに予想を書く）</p>
 <p>予想を書いたら、<code>print</code>の行をまねて、<code>418</code>を<code>300</code>にした行をその下に書き、実行してください。</p>
-<div id="69f89a6c" class="cell" data-execution_count="21">
+<div id="4e40f4c2" class="cell" data-execution_count="22">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(pair_share(<span class="dv">417</span>, <span class="dv">418</span>))</span>
 <span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a><span class="co"># </span><span class="al">TODO</span><span class="co">: 上の行をまねて、417番目と300番目の組を表示する行を足す</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -3157,7 +3181,7 @@ E = \sum_{i=1}^{n} \|\mathbf{x}_i - \hat{\mathbf{x}}_i\|^2
 <li>入力：配列<code>X_tr</code>（正しい字の列は使わない）</li>
 <li>出力：<code>pca</code>（向きと寄与率）</li>
 </ul>
-<div id="00ce4ba4" class="cell" data-execution_count="22">
+<div id="3e6c1cff" class="cell" data-execution_count="23">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>pca <span class="op">=</span> PCA(random_state<span class="op">=</span><span class="dv">0</span>)</span>
 <span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>pca.fit(X_tr)</span>
 <span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(pca.components_.shape)</span>
@@ -3184,7 +3208,7 @@ E = \sum_{i=1}^{n} \|\mathbf{x}_i - \hat{\mathbf{x}}_i\|^2
 <li>入力：<code>pca.components_</code></li>
 <li>出力：図</li>
 </ul>
-<div id="0f2e21c6" class="cell" data-execution_count="23">
+<div id="460c0729" class="cell" data-execution_count="24">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> k <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">3</span>):</span>
 <span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>    plt.subplot(<span class="dv">1</span>, <span class="dv">3</span>, k <span class="op">+</span> <span class="dv">1</span>)</span>
 <span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>    plt.imshow(pca.components_[k].reshape(<span class="dv">28</span>, <span class="dv">28</span>), cmap<span class="op">=</span><span class="st">&#39;bwr&#39;</span>,</span>
@@ -3216,7 +3240,7 @@ E = \sum_{i=1}^{n} \|\mathbf{x}_i - \hat{\mathbf{x}}_i\|^2
 <li>入力：<code>pca</code>、<code>X_tr</code></li>
 <li>出力：<code>t_all</code>（2,250枚×主成分784個）</li>
 </ul>
-<div id="3cb91bac" class="cell" data-execution_count="24">
+<div id="f8a2bcea" class="cell" data-execution_count="25">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>t_all <span class="op">=</span> pca.transform(X_tr)</span>
 <span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(t_all.shape)</span>
 <span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(t_all[:<span class="dv">3</span>, :<span class="dv">2</span>].<span class="bu">round</span>(<span class="dv">2</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -3234,7 +3258,7 @@ E = \sum_{i=1}^{n} \|\mathbf{x}_i - \hat{\mathbf{x}}_i\|^2
 <li>2行目：2,250枚×主成分784個</li>
 <li>3行目：先頭3枚の、第1・第2の得点</li>
 </ul>
-<div id="de53874b" class="cell" data-cellview="form" data-quarto-private-1="{&quot;key&quot;:&quot;jupyter&quot;,&quot;value&quot;:{&quot;source_hidden&quot;:true}}" data-tags="[&quot;remove-input&quot;]" data-execution_count="25">
+<div id="c15d1328" class="cell" data-cellview="form" data-quarto-private-1="{&quot;key&quot;:&quot;jupyter&quot;,&quot;value&quot;:{&quot;source_hidden&quot;:true}}" data-tags="[&quot;remove-input&quot;]" data-execution_count="26">
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -3253,7 +3277,7 @@ E = \sum_{i=1}^{n} \|\mathbf{x}_i - \hat{\mathbf{x}}_i\|^2
 <li>入力：<code>t_all</code>の0列目、<code>y_tr</code></li>
 <li>出力：字ごとの平均（10個）</li>
 </ul>
-<div id="98f16449" class="cell" data-execution_count="26">
+<div id="e62a6d19" class="cell" data-execution_count="27">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>s <span class="op">=</span> pd.Series(t_all[:, <span class="dv">0</span>]).groupby(y_tr).mean()</span>
 <span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(s.sort_values().<span class="bu">round</span>(<span class="dv">2</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -3290,7 +3314,7 @@ dtype: float64</code></pre>
 <li>入力：<code>t_all</code>の0・1列目、<code>y_tr</code></li>
 <li>出力：図</li>
 </ul>
-<div id="ec3c3f4b" class="cell" data-execution_count="27">
+<div id="68f97196" class="cell" data-execution_count="28">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> c <span class="kw">in</span> np.unique(y_tr):</span>
 <span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>    m <span class="op">=</span> y_tr <span class="op">==</span> c</span>
 <span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a>    plt.scatter(t_all[m, <span class="dv">0</span>], t_all[m, <span class="dv">1</span>], s<span class="op">=</span><span class="dv">5</span>, label<span class="op">=</span>c)</span>
@@ -3317,7 +3341,7 @@ dtype: float64</code></pre>
 </section>
 <section id="中身を見る1回目と2回目" class="level4">
 <h4 class="anchored" data-anchor-id="中身を見る1回目と2回目">中身を見る：1回目と2回目</h4>
-<div id="a265c166" class="cell" data-execution_count="28">
+<div id="e977db7c" class="cell" data-execution_count="29">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> c <span class="kw">in</span> np.unique(y_tr)[:<span class="dv">2</span>]:</span>
 <span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a>    m2 <span class="op">=</span> y_tr <span class="op">==</span> c</span>
 <span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(c, m2.<span class="bu">sum</span>(), t_all[m2, <span class="dv">0</span>][:<span class="dv">3</span>].<span class="bu">round</span>(<span class="dv">2</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -3336,7 +3360,7 @@ dtype: float64</code></pre>
 <li>入力：<code>t_all</code>の0・1列目、<code>y_tr</code></li>
 <li>出力：表<code>pos</code>と、2つの表示</li>
 </ul>
-<div id="5a1beae1" class="cell" data-execution_count="29">
+<div id="ca3d200d" class="cell" data-execution_count="30">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a>pos <span class="op">=</span> pd.DataFrame(t_all[:, :<span class="dv">2</span>], columns<span class="op">=</span>[<span class="st">&#39;第1&#39;</span>, <span class="st">&#39;第2&#39;</span>])</span>
 <span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(pos.groupby(y_tr).mean().<span class="bu">round</span>(<span class="dv">2</span>).T)</span>
 <span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(pos.groupby(y_tr).std().<span class="bu">round</span>(<span class="dv">2</span>).T)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -3356,7 +3380,7 @@ dtype: float64</code></pre>
 <li>2行目：字ごとの平均（地図の上の、字の中心）。<code>.T</code>で行と列を入れ替えて横長にする</li>
 <li>3行目：字ごとの標準偏差（その字の点が、中心からどれだけ広がるか）</li>
 </ul>
-<div id="33e4a6b0" class="cell" data-cellview="form" data-quarto-private-1="{&quot;key&quot;:&quot;jupyter&quot;,&quot;value&quot;:{&quot;source_hidden&quot;:true}}" data-tags="[&quot;remove-input&quot;]" data-execution_count="30">
+<div id="3025b9e3" class="cell" data-cellview="form" data-quarto-private-1="{&quot;key&quot;:&quot;jupyter&quot;,&quot;value&quot;:{&quot;source_hidden&quot;:true}}" data-tags="[&quot;remove-input&quot;]" data-execution_count="31">
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -3368,7 +3392,7 @@ dtype: float64</code></pre>
 <p>黒い点は字ごとの平均の位置、線の先は、その位置にいちばん近い1枚です。</p>
 <p>横は、字の形で分かれます。右に「お」（3.47）「は」（3.03）「つ」（2.57）、左に「ま」（-2.69）「す」（-2.29）「き」（-2.13）が並びます。</p>
 <p>縦は、どの字も広がります。第2の得点の標準偏差（standard deviation）は、どの字も1.54〜2.37です。字の中心の差（-1.55〜1.89）と同じくらい広いのです。縦の向きが何を表すかは、TODO③で確かめます。</p>
-<div id="1c5f97dd" class="cell" data-cellview="form" data-quarto-private-1="{&quot;key&quot;:&quot;jupyter&quot;,&quot;value&quot;:{&quot;source_hidden&quot;:true}}" data-tags="[&quot;remove-input&quot;]" data-execution_count="31">
+<div id="d7ca7abb" class="cell" data-cellview="form" data-quarto-private-1="{&quot;key&quot;:&quot;jupyter&quot;,&quot;value&quot;:{&quot;source_hidden&quot;:true}}" data-tags="[&quot;remove-input&quot;]" data-execution_count="32">
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -3400,7 +3424,7 @@ dtype: float64</code></pre>
 <li>入力：<code>pca.components_</code>、<code>X_te[0]</code>、<code>mean_img</code></li>
 <li>出力：得点<code>t</code>（50個）と、戻した字<code>x_hat</code>（784個）</li>
 </ul>
-<div id="64a83383" class="cell" data-execution_count="32">
+<div id="3ece40e3" class="cell" data-execution_count="33">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a>W50 <span class="op">=</span> pca.components_[:<span class="dv">50</span>]</span>
 <span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> (X_te[<span class="dv">0</span>] <span class="op">-</span> mean_img) <span class="op">@</span> W50.T</span>
 <span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a>x_hat <span class="op">=</span> t <span class="op">@</span> W50 <span class="op">+</span> mean_img</span>
@@ -3420,7 +3444,7 @@ dtype: float64</code></pre>
 </section>
 <section id="中身を見る50個の得点" class="level4">
 <h4 class="anchored" data-anchor-id="中身を見る50個の得点">中身を見る：50個の得点</h4>
-<div id="818ca78d" class="cell" data-execution_count="33">
+<div id="b6bb93fa" class="cell" data-execution_count="34">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(t[:<span class="dv">5</span>].<span class="bu">round</span>(<span class="dv">2</span>))</span>
 <span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(X_te[<span class="dv">0</span>][<span class="dv">413</span>:<span class="dv">418</span>].<span class="bu">round</span>(<span class="dv">2</span>))</span>
 <span id="cb44-3"><a href="#cb44-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x_hat[<span class="dv">413</span>:<span class="dv">418</span>].<span class="bu">round</span>(<span class="dv">2</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -3431,7 +3455,7 @@ dtype: float64</code></pre>
 </div>
 </div>
 <p>上は50個の得点の先頭5個、中はもとの413〜417番目の画素、下は戻した同じ画素です。</p>
-<div id="646c6afa" class="cell" data-execution_count="34">
+<div id="c8a2ac4b" class="cell" data-execution_count="35">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a>plt.subplot(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">1</span>)</span>
 <span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a>plt.imshow(X_te[<span class="dv">0</span>].reshape(<span class="dv">28</span>, <span class="dv">28</span>), cmap<span class="op">=</span><span class="st">&#39;gray_r&#39;</span>)</span>
 <span id="cb46-3"><a href="#cb46-3" aria-hidden="true" tabindex="-1"></a>plt.axis(<span class="st">&#39;off&#39;</span>)</span>
@@ -3457,7 +3481,7 @@ dtype: float64</code></pre>
 <li>入力：<code>pca.components_</code>、<code>X_te[0]</code>、<code>mean_img</code></li>
 <li>出力：図</li>
 </ul>
-<div id="9a697666" class="cell" data-execution_count="35">
+<div id="92f4f1e6" class="cell" data-execution_count="36">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a>ks <span class="op">=</span> [<span class="dv">5</span>, <span class="dv">20</span>, <span class="dv">50</span>, <span class="dv">100</span>]</span>
 <span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">4</span>):</span>
 <span id="cb47-3"><a href="#cb47-3" aria-hidden="true" tabindex="-1"></a>    W_k <span class="op">=</span> pca.components_[:ks[j]]</span>
@@ -3493,7 +3517,7 @@ dtype: float64</code></pre>
 <li>入力：<code>pca.explained_variance_ratio_</code></li>
 <li>出力：<code>cum</code>（784個）と、初めて0.9を超える主成分の数</li>
 </ul>
-<div id="6799111a" class="cell" data-execution_count="36">
+<div id="fb9cf0f3" class="cell" data-execution_count="37">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a>cum <span class="op">=</span> pca.explained_variance_ratio_.cumsum()</span>
 <span id="cb48-2"><a href="#cb48-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(cum[[<span class="dv">9</span>, <span class="dv">49</span>, <span class="dv">99</span>]].<span class="bu">round</span>(<span class="dv">3</span>))</span>
 <span id="cb48-3"><a href="#cb48-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(np.argmax(cum <span class="op">&gt;</span> <span class="fl">0.9</span>) <span class="op">+</span> <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -3509,7 +3533,7 @@ dtype: float64</code></pre>
 <li>2行目：主成分10個・50個・100個までの累積寄与率（番号は0から数える）</li>
 <li>3行目：初めて0.9を超える主成分の数。<code>argmax</code>はTrueの最初の位置。1を足して主成分の数にする</li>
 </ul>
-<div id="dd25c8f1" class="cell" data-execution_count="37">
+<div id="ef86f41d" class="cell" data-execution_count="38">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a>plt.plot(<span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">785</span>), cum)</span>
 <span id="cb50-2"><a href="#cb50-2" aria-hidden="true" tabindex="-1"></a>plt.axhline(<span class="fl">0.9</span>, color<span class="op">=</span><span class="st">&#39;gray&#39;</span>, linestyle<span class="op">=</span><span class="st">&#39;--&#39;</span>)</span>
 <span id="cb50-3"><a href="#cb50-3" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">&#39;残す主成分の数&#39;</span>)</span>
@@ -3541,7 +3565,7 @@ dtype: float64</code></pre>
 </summary>
 <p>リストは<code>[ ]</code>の中に<code>,</code>で区切って並べます。<code>[0, 1]</code>のように、最後に<code>1</code>を1つ足します。主成分の番号は0から数えるので、第2主成分は<code>1</code>です。</p>
 </details>
-<div id="083a535d" class="cell" data-execution_count="38">
+<div id="94c05fac" class="cell" data-execution_count="39">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a><span class="co"># </span><span class="al">TODO</span><span class="co">: for のリストの最後に 1 を足す（第2主成分）</span></span>
 <span id="cb51-2"><a href="#cb51-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> k <span class="kw">in</span> [<span class="dv">0</span>]:</span>
 <span id="cb51-3"><a href="#cb51-3" aria-hidden="true" tabindex="-1"></a>    order <span class="op">=</span> np.argsort(t_all[:, k])</span>
@@ -3573,7 +3597,7 @@ dtype: float64</code></pre>
 <p>実行した結果を、予想と比べてください。第2主成分の両端の字は、何が違いましたか。</p>
 <p>（ここに答えを書く）</p>
 <p>1枚目の図は、第1主成分です（3節の図と同じ）。2枚目の図の第2主成分は、墨の量です。細く薄い字から、太く濃い字へ並びます。字の種類とは別の違いです。<code>PCA</code>は正しい字を使わずに散らばりの大きい向きを探すので、字と関係のない違いも拾います。下のセルで、1枚ごとの濃さの平均（墨の量）と、第2の得点の相関が0.911になることを確かめられます。</p>
-<div id="68085044" class="cell" data-execution_count="39">
+<div id="390dbff0" class="cell" data-execution_count="40">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a>ink <span class="op">=</span> X_tr.mean(axis<span class="op">=</span><span class="dv">1</span>)</span>
 <span id="cb52-2"><a href="#cb52-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(np.corrcoef(t_all[:, <span class="dv">1</span>], ink)[<span class="dv">0</span>, <span class="dv">1</span>].<span class="bu">round</span>(<span class="dv">3</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -3647,7 +3671,7 @@ d_i = \sum_{j=1}^{784} (x_{ij} - z_j)^2
 <li>入力：<code>X_tr</code>・<code>y_tr</code>、<code>X_te[6]</code></li>
 <li>出力：5枚の距離と、その正しい字</li>
 </ul>
-<div id="4688a13f" class="cell" data-execution_count="40">
+<div id="090ee7a9" class="cell" data-execution_count="41">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a>i <span class="op">=</span> <span class="dv">6</span></span>
 <span id="cb54-2"><a href="#cb54-2" aria-hidden="true" tabindex="-1"></a>d <span class="op">=</span> ((X_tr <span class="op">-</span> X_te[i]) <span class="op">**</span> <span class="dv">2</span>).<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">1</span>)</span>
 <span id="cb54-3"><a href="#cb54-3" aria-hidden="true" tabindex="-1"></a>near <span class="op">=</span> np.argsort(d)[:<span class="dv">5</span>]</span>
@@ -3665,7 +3689,7 @@ d_i = \sum_{j=1}^{784} (x_{ij} - z_j)^2
 <li>3行目：距離の小さい順の番号の、先頭5個</li>
 <li>4・5行目：5枚の距離と、その正しい字。最後がテストの6枚目の正しい字</li>
 </ul>
-<div id="bc4f793b" class="cell" data-cellview="form" data-quarto-private-1="{&quot;key&quot;:&quot;jupyter&quot;,&quot;value&quot;:{&quot;source_hidden&quot;:true}}" data-tags="[&quot;remove-input&quot;]" data-execution_count="41">
+<div id="4031d23c" class="cell" data-cellview="form" data-quarto-private-1="{&quot;key&quot;:&quot;jupyter&quot;,&quot;value&quot;:{&quot;source_hidden&quot;:true}}" data-tags="[&quot;remove-input&quot;]" data-execution_count="42">
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -3679,7 +3703,7 @@ d_i = \sum_{j=1}^{784} (x_{ij} - z_j)^2
 </section>
 <section id="お手本多数決" class="level3">
 <h3 class="anchored" data-anchor-id="お手本多数決">お手本：多数決</h3>
-<div id="22a2c7c9" class="cell" data-execution_count="42">
+<div id="cc37bc76" class="cell" data-execution_count="43">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb56"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a>votes <span class="op">=</span> pd.Series(y_tr[near]).value_counts()</span>
 <span id="cb56-2"><a href="#cb56-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(votes)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -3697,7 +3721,7 @@ Name: count, dtype: int64</code></pre>
 <li>入力：<code>X_tr</code>・<code>y_tr</code>、<code>X_te[[6]]</code></li>
 <li>出力：読んだ字</li>
 </ul>
-<div id="54bb1519" class="cell" data-execution_count="43">
+<div id="23d8c2f4" class="cell" data-execution_count="44">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb58"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb58-1"><a href="#cb58-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.neighbors <span class="im">import</span> KNeighborsClassifier</span>
 <span id="cb58-2"><a href="#cb58-2" aria-hidden="true" tabindex="-1"></a>knn <span class="op">=</span> KNeighborsClassifier(n_neighbors<span class="op">=</span><span class="dv">5</span>)</span>
 <span id="cb58-3"><a href="#cb58-3" aria-hidden="true" tabindex="-1"></a>knn.fit(X_tr, y_tr)</span>
@@ -3730,7 +3754,7 @@ Name: count, dtype: int64</code></pre>
 <li>入力：<code>X_tr</code>・<code>y_tr</code></li>
 <li>出力：正解率の平均</li>
 </ul>
-<div id="7c5faecb" class="cell" data-execution_count="44">
+<div id="b2007794" class="cell" data-execution_count="45">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb60"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb60-1"><a href="#cb60-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.model_selection <span class="im">import</span> StratifiedKFold</span>
 <span id="cb60-2"><a href="#cb60-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.model_selection <span class="im">import</span> cross_val_score</span>
 <span id="cb60-3"><a href="#cb60-3" aria-hidden="true" tabindex="-1"></a>skf <span class="op">=</span> StratifiedKFold(<span class="dv">5</span>, shuffle<span class="op">=</span><span class="va">True</span>, random_state<span class="op">=</span><span class="dv">0</span>)</span>
@@ -3766,7 +3790,7 @@ Name: count, dtype: int64</code></pre>
 </summary>
 <p>第6回の<code>if x &gt;= 5:</code>と同じ形です。「以上」は<code>&gt;=</code>、「より大きい」は<code>&gt;</code>と書きます。ここでは、<code>s_k</code>と<code>best_s</code>を比べます。<br>行ごとの意味：2・3行目で、選んだkと正解率を0にしておき、4行目でkを1つずつ取り、5〜7行目で正解率を出して表示し、8〜10行目で、それまでより高ければ覚え直します。</p>
 </details>
-<div id="467094df" class="cell" data-execution_count="45">
+<div id="bb6a479b" class="cell" data-execution_count="46">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb62"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb62-1"><a href="#cb62-1" aria-hidden="true" tabindex="-1"></a><span class="co"># </span><span class="al">TODO</span><span class="co">: if の ____ に「s_k が best_s より大きい」の条件を書く</span></span>
 <span id="cb62-2"><a href="#cb62-2" aria-hidden="true" tabindex="-1"></a>best_k <span class="op">=</span> <span class="dv">0</span></span>
 <span id="cb62-3"><a href="#cb62-3" aria-hidden="true" tabindex="-1"></a>best_s <span class="op">=</span> <span class="dv">0</span></span>
@@ -3786,7 +3810,7 @@ Name: count, dtype: int64</code></pre>
 <p>（ここに答えを書く）</p>
 <p>kが1・3・10・50のとき、正解率は0.873、0.866、0.835、0.739です。kが大きいほど下がり、選ばれるのはk＝1（0.873）です。</p>
 <p>わけは、同じ字にも形の違う仲間（変体仮名）が何種類もあるからです。下の図のテストの48枚目は、「お」に似た形の「な」です。近い3枚は「な」ですが、10枚まで広げると、似た形の別の字「お」が多数決を取ってしまいます。</p>
-<div id="2d5158c5" class="cell" data-cellview="form" data-quarto-private-1="{&quot;key&quot;:&quot;jupyter&quot;,&quot;value&quot;:{&quot;source_hidden&quot;:true}}" data-tags="[&quot;remove-input&quot;]" data-execution_count="46">
+<div id="80d4bd76" class="cell" data-cellview="form" data-quarto-private-1="{&quot;key&quot;:&quot;jupyter&quot;,&quot;value&quot;:{&quot;source_hidden&quot;:true}}" data-tags="[&quot;remove-input&quot;]" data-execution_count="47">
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -3853,7 +3877,7 @@ Name: count, dtype: int64</code></pre>
 <li>入力：<code>X_tr</code>・<code>y_tr</code>、<code>skf</code></li>
 <li>出力：正解率の平均</li>
 </ul>
-<div id="f3f88f2b" class="cell" data-execution_count="47">
+<div id="90b4dabf" class="cell" data-execution_count="48">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb63"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb63-1"><a href="#cb63-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.pipeline <span class="im">import</span> make_pipeline</span>
 <span id="cb63-2"><a href="#cb63-2" aria-hidden="true" tabindex="-1"></a>pipe <span class="op">=</span> make_pipeline(PCA(<span class="dv">50</span>, random_state<span class="op">=</span><span class="dv">0</span>),</span>
 <span id="cb63-3"><a href="#cb63-3" aria-hidden="true" tabindex="-1"></a>                     KNeighborsClassifier(n_neighbors<span class="op">=</span><span class="dv">1</span>))</span>
@@ -3899,7 +3923,7 @@ Name: count, dtype: int64</code></pre>
 <p>5回とも、読む組を見ないで、<code>PCA</code>の向きを決めます。2,250枚すべてで向きを決めてから交差検証すると、読む組の字も向きの決め方に入ります。読む組の情報がもれ、正解率が甘く出るおそれがあります。パイプラインに入れておけば、組ごとに、覚える組だけで<code>PCA</code>をやり直します。</p>
 <section id="中身を見る1枚が通る道" class="level4">
 <h4 class="anchored" data-anchor-id="中身を見る1枚が通る道">中身を見る：1枚が通る道</h4>
-<div id="6a322912" class="cell" data-execution_count="48">
+<div id="6c45ec9a" class="cell" data-execution_count="49">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb65"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb65-1"><a href="#cb65-1" aria-hidden="true" tabindex="-1"></a>pipe.fit(X_tr, y_tr)</span>
 <span id="cb65-2"><a href="#cb65-2" aria-hidden="true" tabindex="-1"></a>z <span class="op">=</span> pipe[<span class="dv">0</span>].transform(X_te[:<span class="dv">1</span>])</span>
 <span id="cb65-3"><a href="#cb65-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(z.shape)</span>
@@ -3910,7 +3934,7 @@ Name: count, dtype: int64</code></pre>
 </div>
 </div>
 <p><code>pipe[0]</code>は、つないだ1つめの道具（<code>PCA</code>）です。テストの0枚目は、50個の得点になってから読まれます。</p>
-<div id="b3fc112f" class="cell" data-cellview="form" data-quarto-private-1="{&quot;key&quot;:&quot;jupyter&quot;,&quot;value&quot;:{&quot;source_hidden&quot;:true}}" data-tags="[&quot;remove-input&quot;]" data-execution_count="49">
+<div id="9e00e54b" class="cell" data-cellview="form" data-quarto-private-1="{&quot;key&quot;:&quot;jupyter&quot;,&quot;value&quot;:{&quot;source_hidden&quot;:true}}" data-tags="[&quot;remove-input&quot;]" data-execution_count="50">
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -3933,7 +3957,7 @@ Name: count, dtype: int64</code></pre>
 <section id="おさらい入れ子のfor" class="level3">
 <h3 class="anchored" data-anchor-id="おさらい入れ子のfor">おさらい：入れ子のfor</h3>
 <p>第9回の入れ子の<code>for</code>です。<code>for</code>の中に、もう1つ<code>for</code>を入れます。</p>
-<div id="345a9fde" class="cell" data-execution_count="50">
+<div id="2f86e737" class="cell" data-execution_count="51">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb68"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb68-1"><a href="#cb68-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> n <span class="kw">in</span> [<span class="dv">10</span>, <span class="dv">20</span>]:</span>
 <span id="cb68-2"><a href="#cb68-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> k <span class="kw">in</span> [<span class="dv">1</span>, <span class="dv">3</span>]:</span>
 <span id="cb68-3"><a href="#cb68-3" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(n, k)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -3961,7 +3985,7 @@ Name: count, dtype: int64</code></pre>
 <li>出力：表<code>tab</code>（行がk、列が主成分の数）</li>
 </ul>
 <p>16回の交差検証をするので、少し時間がかかります。</p>
-<div id="0eb87a67" class="cell" data-execution_count="51">
+<div id="ce816f3b" class="cell" data-execution_count="52">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb70"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb70-1"><a href="#cb70-1" aria-hidden="true" tabindex="-1"></a>acc <span class="op">=</span> {}</span>
 <span id="cb70-2"><a href="#cb70-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> n <span class="kw">in</span> [<span class="dv">10</span>, <span class="dv">20</span>, <span class="dv">50</span>, <span class="dv">100</span>]:</span>
 <span id="cb70-3"><a href="#cb70-3" aria-hidden="true" tabindex="-1"></a>    acc[n] <span class="op">=</span> []</span>
@@ -3996,7 +4020,7 @@ Name: count, dtype: int64</code></pre>
 <section id="中身を見る最初の4回" class="level4">
 <h4 class="anchored" data-anchor-id="中身を見る最初の4回">中身を見る：最初の4回</h4>
 <p>主成分の数を10・20、kを1・3だけにして、リストがたまる様子を見ます（名前は<code>acc2</code>にして、上の<code>acc</code>を壊さない）。</p>
-<div id="5ce1c26a" class="cell" data-execution_count="52">
+<div id="855819ed" class="cell" data-execution_count="53">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb72"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb72-1"><a href="#cb72-1" aria-hidden="true" tabindex="-1"></a>acc2 <span class="op">=</span> {}</span>
 <span id="cb72-2"><a href="#cb72-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> n <span class="kw">in</span> [<span class="dv">10</span>, <span class="dv">20</span>]:</span>
 <span id="cb72-3"><a href="#cb72-3" aria-hidden="true" tabindex="-1"></a>    acc2[n] <span class="op">=</span> []</span>
@@ -4024,7 +4048,7 @@ Name: count, dtype: int64</code></pre>
 <li>入力：表<code>tab</code></li>
 <li>出力：2つの表示</li>
 </ul>
-<div id="2c39efb1" class="cell" data-execution_count="53">
+<div id="9d20289f" class="cell" data-execution_count="54">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb74"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb74-1"><a href="#cb74-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(tab.<span class="bu">max</span>().<span class="bu">round</span>(<span class="dv">3</span>))</span>
 <span id="cb74-2"><a href="#cb74-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(tab.idxmax())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -4056,7 +4080,7 @@ dtype: int64</code></pre>
 <section id="お手本テストで1回だけ" class="level3">
 <h3 class="anchored" data-anchor-id="お手本テストで1回だけ">お手本：テストで1回だけ</h3>
 <p>主成分50個・k＝1に決めてから、テストの750枚で1回だけ測ります。</p>
-<div id="93ddec13" class="cell" data-execution_count="54">
+<div id="93083517" class="cell" data-execution_count="55">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb76"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb76-1"><a href="#cb76-1" aria-hidden="true" tabindex="-1"></a>knn1.fit(X_tr, y_tr)</span>
 <span id="cb76-2"><a href="#cb76-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">round</span>(knn1.score(X_te, y_te), <span class="dv">3</span>))</span>
 <span id="cb76-3"><a href="#cb76-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">round</span>(pipe.score(X_te, y_te), <span class="dv">3</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -4089,7 +4113,7 @@ dtype: int64</code></pre>
 </summary>
 <p>1つ目：主成分の数は、関数の入力<code>n</code>です。<br>2つ目：3・4行目で作ったパイプライン<code>p</code>を渡します。<br>3つ目：主成分の数<code>n</code>の正解率は<code>read_acc(n)</code>です。<br>行ごとの意味：2行目で関数の名前と入力<code>n</code>を決め、3・4行目でパイプラインを作り、5行目で交差検証の5つの正解率を出し、6行目でその平均を返します。8行目でためる空のリストを作り、9行目で主成分の数を1つずつ取り、10行目で正解率をリストの後ろに足します。</p>
 </details>
-<div id="131f5273" class="cell" data-execution_count="55">
+<div id="f200cbcc" class="cell" data-execution_count="56">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb78"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb78-1"><a href="#cb78-1" aria-hidden="true" tabindex="-1"></a><span class="co"># </span><span class="al">TODO</span><span class="co">: ____ の3か所を埋める（主成分の数、渡す道具、ためる値）</span></span>
 <span id="cb78-2"><a href="#cb78-2" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> read_acc(n):</span>
 <span id="cb78-3"><a href="#cb78-3" aria-hidden="true" tabindex="-1"></a>    p <span class="op">=</span> make_pipeline(PCA(____, random_state<span class="op">=</span><span class="dv">0</span>),</span>
@@ -4234,13 +4258,13 @@ dtype: int64</code></pre>
 <section id="どの字と取り違えるか" class="level3">
 <h3 class="anchored" data-anchor-id="どの字と取り違えるか">どの字と、取り違えるか</h3>
 <p>主成分50個 → 1-近傍法（5節の<code>pipe</code>）で、テストの750枚を読みます。正しい字と読んだ字の組を表に数えると（混同行列、第6回）、どの字とどの字を取り違えやすいかが見えます。</p>
-<div id="30367d22" class="cell" data-execution_count="56">
+<div id="30367d22" class="cell" data-execution_count="57">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb79"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb79-1"><a href="#cb79-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.metrics <span class="im">import</span> confusion_matrix</span>
 <span id="cb79-2"><a href="#cb79-2" aria-hidden="true" tabindex="-1"></a>pred <span class="op">=</span> pipe.predict(X_te)</span>
 <span id="cb79-3"><a href="#cb79-3" aria-hidden="true" tabindex="-1"></a>labels <span class="op">=</span> np.unique(y)</span>
 <span id="cb79-4"><a href="#cb79-4" aria-hidden="true" tabindex="-1"></a>cm <span class="op">=</span> confusion_matrix(y_te, pred, labels<span class="op">=</span>labels)</span>
 <span id="cb79-5"><a href="#cb79-5" aria-hidden="true" tabindex="-1"></a>pd.DataFrame(cm, index<span class="op">=</span>labels, columns<span class="op">=</span>labels)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="54">
+<div class="cell-output cell-output-display" data-execution_count="55">
 <div>
 
 
@@ -4412,7 +4436,7 @@ dtype: int64</code></pre>
 <section id="読み違えた字を見る" class="level3">
 <h3 class="anchored" data-anchor-id="読み違えた字を見る">読み違えた字を見る</h3>
 <p>読み違えたテストの字の番号を<code>miss</code>にためて、先頭の8枚を並べます。</p>
-<div id="d3d16ac6" class="cell" data-execution_count="57">
+<div id="d3d16ac6" class="cell" data-execution_count="58">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb80"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb80-1"><a href="#cb80-1" aria-hidden="true" tabindex="-1"></a>miss <span class="op">=</span> np.where(pred <span class="op">!=</span> y_te)[<span class="dv">0</span>]</span>
 <span id="cb80-2"><a href="#cb80-2" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="dv">2</span>))</span>
 <span id="cb80-3"><a href="#cb80-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">8</span>):</span>
