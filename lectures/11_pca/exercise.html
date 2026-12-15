@@ -2417,7 +2417,7 @@ window.Quarto = {
 <ol type="1">
 <li>くずし字は数の表：784個の数を28×28に並べ直すと、字になります。</li>
 <li>2つの画素を1つの数で：隣の2画素の点を、直線の上の位置1個で近似します。失うのは、ずれ全体の0.059だけです。</li>
-<li>向きと、戻す：いちばん大きい違いの向きは、真ん中に縦の画があるか、左右に広がるかでした。主成分2個の地図では、重なる字があります。上位50個の主成分で、字がほぼ戻ります。</li>
+<li>向きと、戻す：いちばん大きい違いの向きは、真ん中に縦の画があるか、左右に広がるかでした。主成分2個の布置図では、重なる字があります。上位50個の主成分で、字がほぼ戻ります。</li>
 <li>k近傍法で読む：いちばん近い字の多数決で読みます。</li>
 <li>組み合わせて読む：えっ、784個のままより、50個に縮めたほうがよく読めました。主成分の数とkの16通りの組を比べても、主成分50個・k＝1がいちばんです。</li>
 </ol>
@@ -2452,7 +2452,7 @@ window.Quarto = {
 <tr class="odd">
 <td>向きと、戻す（3節）</td>
 <td>向きは何を表す？ 少ない数で戻る？</td>
-<td>784画素で<code>PCA</code>をかけ、向きを画像で描き、主成分2個の地図に字を並べ、上位のいくつかの主成分から字を戻す</td>
+<td>784画素で<code>PCA</code>をかけ、向きを画像で描き、主成分2個の布置図に字を並べ、上位のいくつかの主成分から字を戻す</td>
 </tr>
 <tr class="even">
 <td>k近傍法で読む（4節）</td>
@@ -2481,7 +2481,7 @@ window.Quarto = {
 <ul>
 <li><code>reshape</code>で、1行の数の並びと画像を行き来できる</li>
 <li>主成分分析が、データを少ない数で近似する（低ランク近似）ことと、相関の強い変数ほど失うものが少ないことを、2画素の図で説明できる</li>
-<li><code>PCA</code>の向きを画像で描き、両端の字と主成分2個の地図から向きの意味を読み、得点から字を戻せる</li>
+<li><code>PCA</code>の向きを画像で描き、両端の字と主成分2個の布置図から向きの意味を読み、得点から字を戻せる</li>
 <li>k近傍法が、距離 → 近いk枚 → 多数決で読むことを説明し、kを交差検証（cross-validation）で選べる</li>
 <li><code>PCA</code>とk近傍法をパイプラインでつなぎ、主成分の数とkの組を入れ子の<code>for</code>で試して、交差検証で選べる</li>
 </ul>
@@ -2558,7 +2558,7 @@ window.Quarto = {
 <span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&#39;セットアップ完了&#39;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <div class="ansi-escaped-output">
-<pre><span class="ansi-bold">[</span><span class="ansi-blue-fg">notice</span><span class="ansi-bold">]</span> A new release of pip is available: <span class="ansi-red-fg">26.2.1</span> -&gt; <span class="ansi-green-fg">26.3</span>
+<pre><span class="ansi-bold">[</span><span class="ansi-blue-fg">notice</span><span class="ansi-bold">]</span> A new release of pip is available: <span class="ansi-red-fg">26.2.1</span> -&gt; <span class="ansi-green-fg">26.3.1</span>
 
 <span class="ansi-bold">[</span><span class="ansi-blue-fg">notice</span><span class="ansi-bold">]</span> To update, run: <span class="ansi-green-fg">python -m pip install --upgrade pip</span>
 
@@ -3303,12 +3303,12 @@ dtype: float64</code></pre>
 <p>「ま」「す」「き」が負、「お」「は」「つ」が正です。<code>PCA</code>は正しい字を使っていないのに、字ごとに平均が分かれます。縦の画が目立つ字と、左右に広がる字です。第1主成分は、字の形の違いをとらえています。ただし、同じ字の中でも得点は広く散らばります。</p>
 </section>
 </section>
-<section id="字を2つの軸の地図に並べる" class="level3">
-<h3 class="anchored" data-anchor-id="字を2つの軸の地図に並べる">字を2つの軸の地図に並べる</h3>
-<p>ここまで、主成分を1個ずつ見てきました。第1の得点を横、第2の得点を縦に取ると、1枚の字が平面の1点になります。2,250枚を、字ごとの色で地図に並べます。</p>
+<section id="字を得点の布置図に並べる" class="level3">
+<h3 class="anchored" data-anchor-id="字を得点の布置図に並べる">字を得点の布置図に並べる</h3>
+<p>ここまで、主成分を1個ずつ見てきました。第1の得点を横、第2の得点を縦に取ると、1枚の字が平面の1点になります。2,250枚を、字ごとの色で布置図に並べます。</p>
 </section>
-<section id="お手本主成分2個の地図を描く" class="level3">
-<h3 class="anchored" data-anchor-id="お手本主成分2個の地図を描く">お手本：主成分2個の地図を描く</h3>
+<section id="お手本主成分2個の布置図を描く" class="level3">
+<h3 class="anchored" data-anchor-id="お手本主成分2個の布置図を描く">お手本：主成分2個の布置図を描く</h3>
 <ul>
 <li>役割：訓練の2,250枚を、第1・第2の得点の平面に、字ごとの色で描く</li>
 <li>入力：<code>t_all</code>の0・1列目、<code>y_tr</code></li>
@@ -3353,10 +3353,10 @@ dtype: float64</code></pre>
 <p>1回目は「お」の225枚、2回目は「き」の225枚です。それぞれの第1の得点の先頭3個を表示しました。</p>
 </section>
 </section>
-<section id="お手本字ごとの地図の位置" class="level3">
-<h3 class="anchored" data-anchor-id="お手本字ごとの地図の位置">お手本：字ごとの地図の位置</h3>
+<section id="お手本字ごとの得点" class="level3">
+<h3 class="anchored" data-anchor-id="お手本字ごとの得点">お手本：字ごとの得点</h3>
 <ul>
-<li>役割：字ごとに、地図の上の中心（平均）と広がり（標準偏差）を出す</li>
+<li>役割：字ごとに、布置図の上の中心（平均）と広がり（標準偏差）を出す</li>
 <li>入力：<code>t_all</code>の0・1列目、<code>y_tr</code></li>
 <li>出力：表<code>pos</code>と、2つの表示</li>
 </ul>
@@ -3377,10 +3377,10 @@ dtype: float64</code></pre>
 <h4 class="anchored" data-anchor-id="行ずつ読む-14">1行ずつ読む</h4>
 <ul>
 <li>1行目：第1・第2の得点の2列を、表<code>pos</code>にする</li>
-<li>2行目：字ごとの平均（地図の上の、字の中心）。<code>.T</code>で行と列を入れ替えて横長にする</li>
+<li>2行目：字ごとの平均（布置図の上の、字の中心）。<code>.T</code>で行と列を入れ替えて横長にする</li>
 <li>3行目：字ごとの標準偏差（その字の点が、中心からどれだけ広がるか）</li>
 </ul>
-<div id="3025b9e3" class="cell" data-cellview="form" data-quarto-private-1="{&quot;key&quot;:&quot;jupyter&quot;,&quot;value&quot;:{&quot;source_hidden&quot;:true}}" data-tags="[&quot;remove-input&quot;]" data-execution_count="31">
+<div id="e7fdd732" class="cell" data-cellview="form" data-quarto-private-1="{&quot;key&quot;:&quot;jupyter&quot;,&quot;value&quot;:{&quot;source_hidden&quot;:true}}" data-tags="[&quot;remove-input&quot;]" data-execution_count="31">
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -3401,7 +3401,7 @@ dtype: float64</code></pre>
 </div>
 </div>
 </div>
-<p>「き」「す」「ま」は、中心が地図の左下の同じあたりにあり、点が重なります。地図の1点は、784個を2個の数に縮めたものです。重なった字は、この2個だけでは読み分けられません。では、いくつの主成分を使えば、字が戻り、読み分けられるでしょうか。</p>
+<p>「き」「す」「ま」は、中心が布置図の左下の同じあたりにあり、点が重なります。布置図の1点は、784個を2個の数に縮めたものです。重なった字は、この2個だけでは読み分けられません。では、いくつの主成分を使えば、字が戻り、読み分けられるでしょうか。</p>
 </section>
 </section>
 <section id="縮めて戻す" class="level3">
@@ -3605,7 +3605,7 @@ dtype: float64</code></pre>
 </div>
 </div>
 <p>1行目で、1枚ごとに784画素の平均（墨の量）を出しました（<code>axis=1</code>で横に）。</p>
-<p>3節の地図の縦は、墨の量だったのです。どの字にも細い字と太い字があるので、どの字も縦に広がっていました。</p>
+<p>3節の布置図の縦は、墨の量だったのです。どの字にも細い字と太い字があるので、どの字も縦に広がっていました。</p>
 </section>
 <section id="ここまでで分かったこと-2" class="level3">
 <h3 class="anchored" data-anchor-id="ここまでで分かったこと-2">ここまでで分かったこと</h3>
@@ -4104,7 +4104,7 @@ dtype: int64</code></pre>
 <section id="todo⑤関数とforを組む予想-実行-比べる" class="level3">
 <h3 class="anchored" data-anchor-id="todo⑤関数とforを組む予想-実行-比べる">TODO⑤：関数とforを組む（予想 → 実行 → 比べる）</h3>
 <p>下のセルは、主成分の数<code>n</code>を受け取り、主成分<code>n</code>個の<code>PCA</code> → 1-近傍法のパイプラインの、交差検証の正解率を返す関数<code>read_acc</code>を作ります（第3回の<code>def</code>）。そして、<code>for</code>で主成分の数を2・10・20・50と替えて、正解率をリスト<code>accs_n</code>にためます。</p>
-<p>まず、予想を書いてください。3節の地図の2個の数だけで読むと、正解率はどこまで下がるでしょうか。</p>
+<p>まず、予想を書いてください。3節の布置図の得点2個だけで読むと、正解率はどこまで下がるでしょうか。</p>
 <p>（ここに予想を書く）</p>
 <p>予想を書いたら、<code>____</code>の3か所を埋めて実行してください。1つ目は<code>PCA</code>の主成分の数、2つ目は交差検証に渡す道具、3つ目はリストにためる値です。</p>
 <details>
@@ -4131,7 +4131,7 @@ dtype: int64</code></pre>
 <h3 class="anchored" data-anchor-id="やってみよう予想と比べる-4">やってみよう：予想と比べる</h3>
 <p>実行した結果を、予想と比べてください。主成分2個のときの正解率は、予想と比べてどうでしたか。主成分の数を増やすと、どう変わりましたか。</p>
 <p>（ここに答えを書く）</p>
-<p>主成分2個では0.339です。3節の地図で重なった字を、読み分けられません。主成分10個で0.791、20個で0.861、50個で0.899です。主成分10個では、累積寄与率は0.383で、字の形の違いまで捨ててしまいます。主成分の数を増やすと正解率は上がり、主成分50個で、784個のまま（0.873）を超えます。</p>
+<p>主成分2個では0.339です。3節の布置図で重なった字を、読み分けられません。主成分10個で0.791、20個で0.861、50個で0.899です。主成分10個では、累積寄与率は0.383で、字の形の違いまで捨ててしまいます。主成分の数を増やすと正解率は上がり、主成分50個で、784個のまま（0.873）を超えます。</p>
 </section>
 <section id="ここまでで分かったこと-4" class="level3">
 <h3 class="anchored" data-anchor-id="ここまでで分かったこと-4">ここまでで分かったこと</h3>
@@ -4201,7 +4201,7 @@ dtype: int64</code></pre>
 <li>今日の目標は「人には読めないくずし字を、何個の数で、読み分けられるか」でした。戻した字と、累積寄与率と、正解率で答えられますか？</li>
 <li>1節で、<code>reshape(28, 28)</code>は、784個をどの順に詰めましたか？</li>
 <li>2節で、隣の2画素は1つの数でほぼ近似できたのに、離れた2画素ではできなかったのはなぜですか？</li>
-<li>3節で、主成分2個の地図に並べたとき、どの字が重なりましたか？ 縦に広がったのはなぜですか？</li>
+<li>3節で、主成分2個の布置図に並べたとき、どの字が重なりましたか？ 縦に広がったのはなぜですか？</li>
 <li>3節で、縮める計算と戻す計算は、それぞれどんな行列の積でしたか？</li>
 <li>4節で、kを大きくすると正解率が下がったのはなぜですか？</li>
 <li>5節で、<code>PCA</code>をパイプラインに入れたのはなぜですか？</li>
